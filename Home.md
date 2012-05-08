@@ -46,6 +46,7 @@ mod_mruby - to provide an alternative to mod_lua
         mrubyTranslateNameMiddle /usr/local/apache/htdocs/test.mrb
 
 * created /usr/local/apache/htdocs/test.mrb
+
         require 'Apache'
         
         r = Apache::Request.new()
