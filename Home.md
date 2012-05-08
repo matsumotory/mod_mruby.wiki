@@ -39,7 +39,13 @@ mod_mruby - to provide an alternative to mod_lua
 ### Compile, Install and Apache restart
     make reload
 
-### Example
+### Example and Test
+* Added to /usr/local/apache/conf/httpd.conf
+
+    LoadModule mruby_module modules/mod_mruby.so
+    mrubyTranslateNameMiddle /usr/local/apache/htdocs/test.mrb
+
+* created /usr/local/apache/htdocs/test.mrb
     require 'Apache'
     
     r = Apache::Request.new()
@@ -57,6 +63,8 @@ mod_mruby - to provide an alternative to mod_lua
     Apache.rputs("uri= "+r.uri+"<BR>")
     
     Apache.return(Apache::OK)
+
+* access to http://exampl.com/test.mrb
 
 ## Sample
 * [Function sleep](https://github.com/matsumoto-r/mod_mruby/wiki/Function-sleep)
