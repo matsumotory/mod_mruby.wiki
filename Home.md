@@ -13,7 +13,11 @@ mod_mruby - to provide an alternative to mod_lua
 * Add to /usr/local/apache/conf/httpd.conf
 
         LoadModule mruby_module modules/mod_mruby.so
-        AddHandler mruby-script .mrb
+        # for Web contens
+        # AddHandler mruby-script .mrb
+
+### Compile, Install and Apache restart
+    make reload
 
 ## Sample
 * [Function sleep](https://github.com/matsumoto-r/mod_mruby/wiki/Function-sleep)
