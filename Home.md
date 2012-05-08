@@ -17,3 +17,7 @@ mod_mruby - to provide an alternative to mod_lua
 
 ### -Apache Restart
     /usr/local/apache/bin/apachectl restart
+
+### Sample
+* [Function Sleep](https://github.com/matsumoto-r/mod_mruby/wiki/Function-Sleep)
+
