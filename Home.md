@@ -1,6 +1,8 @@
 # Welcome to the mod_mruby wiki!
 ## What's mod_mruby
-mod_mruby - to provide an alternative to mod_lua
+mod_mruby - to provide an alternative to mod_lua.
+
+Apache modules can be implemeted by mruby scripts on Apache HTTP Server installed mod_mruby.
 
 ## How to use
 ### Compile
