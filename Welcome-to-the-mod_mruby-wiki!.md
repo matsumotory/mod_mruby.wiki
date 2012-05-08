@@ -1,0 +1,19 @@
+## What's mod_mruby
+mod_mruby - to provide an alternative to mod_lua
+
+## How to use
+### -Compile
+    make
+
+### -Install
+    make install
+
+### -Common Settings
+* Add to /usr/local/apache/conf/httpd.conf
+
+        LoadModule mruby_module modules/mod_mruby.so
+        AddHandler mruby-script .mrb
+
+### -Apache Restart
+    /usr/local/apache/bin/apachectl restart
+
