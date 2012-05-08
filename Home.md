@@ -42,29 +42,29 @@ mod_mruby - to provide an alternative to mod_lua
 ### Example and Test
 * Added to /usr/local/apache/conf/httpd.conf
 
-    LoadModule mruby_module modules/mod_mruby.so
-    mrubyTranslateNameMiddle /usr/local/apache/htdocs/test.mrb
+        LoadModule mruby_module modules/mod_mruby.so
+        mrubyTranslateNameMiddle /usr/local/apache/htdocs/test.mrb
 
 * created /usr/local/apache/htdocs/test.mrb
-    require 'Apache'
-    
-    r = Apache::Request.new()
-    Apache.rputs("test<br>")
-    Apache.rputs("OK status= "+Apache::OK+"<BR>")
-    Apache.rputs("DECLINED status= "+Apache::DECLINED+"<BR>")
-    Apache.rputs("HTTP_OK status= "+Apache::HTTP_OK+"<BR>")
-    Apache.rputs("HTTP_SERVICE_UNAVAILABLE status= "+Apache::HTTP_SERVICE_UNAVAILABLE+"<BR>")
-    Apache.rputs("filename= "+r.filename+"<BR>")
-    Apache.rputs("uri= "+r.uri+"<BR>")
-    r.filename = "/usr/local/apache2.4/htdocs/index.html"
-    r.uri = "/ndex.html"
-    Apache.rputs("---- request_rec changed ----<br>")
-    Apache.rputs("filename= "+r.filename+"<BR>")
-    Apache.rputs("uri= "+r.uri+"<BR>")
-    
-    Apache.return(Apache::OK)
+        require 'Apache'
+        
+        r = Apache::Request.new()
+        Apache.rputs("test<br>")
+        Apache.rputs("OK status= "+Apache::OK+"<BR>")
+        Apache.rputs("DECLINED status= "+Apache::DECLINED+"<BR>")
+        Apache.rputs("HTTP_OK status= "+Apache::HTTP_OK+"<BR>")
+        Apache.rputs("HTTP_SERVICE_UNAVAILABLE status= "+Apache::HTTP_SERVICE_UNAVAILABLE+"<BR>")
+        Apache.rputs("filename= "+r.filename+"<BR>")
+        Apache.rputs("uri= "+r.uri+"<BR>")
+        r.filename = "/usr/local/apache2.4/htdocs/index.html"
+        r.uri = "/ndex.html"
+        Apache.rputs("---- request_rec changed ----<br>")
+        Apache.rputs("filename= "+r.filename+"<BR>")
+        Apache.rputs("uri= "+r.uri+"<BR>")
+        
+        Apache.return(Apache::OK)
 
-* access to http://exampl.com/test.mrb
+* access to http://example.com/test.mrb
 
 ## Sample
 * [Function sleep](https://github.com/matsumoto-r/mod_mruby/wiki/Function-sleep)
