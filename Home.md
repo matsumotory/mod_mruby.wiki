@@ -19,3 +19,5 @@ mod_mruby - to provide an alternative to mod_lua
 * [Function sleep](https://github.com/matsumoto-r/mod_mruby/wiki/Function-sleep)
 
 * [Function rputs](https://github.com/matsumoto-r/mod_mruby/wiki/Function-rputs)
+
+* [Function errlogger](https://github.com/matsumoto-r/mod_mruby/wiki/Function-errlogger)
