@@ -1,4 +1,4 @@
-# Function Sleep
+# Function sleep
 
 ## Settings
 * Add to /usr/local/apache/conf/httpd.conf
