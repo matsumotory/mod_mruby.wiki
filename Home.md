@@ -13,7 +13,7 @@ mod_mruby - to provide an alternative to mod_lua
 * Add to /usr/local/apache/conf/httpd.conf
 
         LoadModule mruby_module modules/mod_mruby.so
-        # for Web contens
+        # remove comment out if you use .mrb as Web contens
         # AddHandler mruby-script .mrb
 
 ### Compile, Install and Apache restart
