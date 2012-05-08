@@ -1,3 +1,4 @@
+# Welcome to the mod_mruby wiki!
 ## What's mod_mruby
 mod_mruby - to provide an alternative to mod_lua
 
@@ -16,4 +17,3 @@ mod_mruby - to provide an alternative to mod_lua
 
 ### -Apache Restart
     /usr/local/apache/bin/apachectl restart
-
