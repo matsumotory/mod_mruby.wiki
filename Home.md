@@ -9,16 +9,24 @@ mod_mruby - to provide an alternative to mod_lua
 ### Install
     make install
 
-### Common Settings
+### Settings
 * Add to /usr/local/apache/conf/httpd.conf
 
         LoadModule mruby_module modules/mod_mruby.so
         # remove comment out if you use .mrb as Web contens
         # AddHandler mruby-script .mrb
 
+    * hook mrb-script on ap_hook_translateName First phase
+
+             mrubyTranslateNameFirst /path/to/file.mrb
+
     * hook mrb-script on ap_hook_translateName Middle phase
 
              mrubyTranslateNameMiddle /path/to/file.mrb
+
+    * hook mrb-script on ap_hook_translateName last phase
+
+             mrubyTranslateNamelast /path/to/file.mrb
 
     * hook mrb-script on ap_hook_handler phase
 
