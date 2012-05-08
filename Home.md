@@ -16,6 +16,9 @@ mod_mruby - to provide an alternative to mod_lua
         # remove comment out if you use .mrb as Web contens
         # AddHandler mruby-script .mrb
 
+* Apache restart
+    /usr/local/apache/bin/apachectl restart
+
 ### Compile, Install and Apache restart
     make reload
 
