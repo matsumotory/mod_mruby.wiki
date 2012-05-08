@@ -39,7 +39,7 @@ mod_mruby - to provide an alternative to mod_lua
 ### Compile, Install and Apache restart
     make reload
 
-### Example and Test
+## Example and Test
 * Added to /usr/local/apache/conf/httpd.conf
 
         LoadModule mruby_module modules/mod_mruby.so
