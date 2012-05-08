@@ -16,5 +16,6 @@ mod_mruby - to provide an alternative to mod_lua
         AddHandler mruby-script .mrb
 
 ## Sample
-* [Function Sleep](https://github.com/matsumoto-r/mod_mruby/wiki/Function-Sleep)
+* [Function sleep](https://github.com/matsumoto-r/mod_mruby/wiki/Function-sleep)
 
+* [Function rputs](https://github.com/matsumoto-r/mod_mruby/wiki/Function-rputs)
