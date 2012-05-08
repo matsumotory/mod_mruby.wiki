@@ -16,6 +16,14 @@ mod_mruby - to provide an alternative to mod_lua
         # remove comment out if you use .mrb as Web contens
         # AddHandler mruby-script .mrb
 
+    * hook mrb-script on ap_hook_translateName Middle phase
+
+             mrubyTranslateNameMiddle /path/to/file.mrb
+
+    * hook mrb-script on ap_hook_handler phase
+
+             mrubyHandler /path/to/file.mrb
+
 * Apache restart
 
         /usr/local/apache/bin/apachectl restart
