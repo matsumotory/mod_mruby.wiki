@@ -18,7 +18,7 @@ mod_mruby - to provide an alternative to mod_lua
 
 * Apache restart
 
-    /usr/local/apache/bin/apachectl restart
+        /usr/local/apache/bin/apachectl restart
 
 ### Compile, Install and Apache restart
     make reload
