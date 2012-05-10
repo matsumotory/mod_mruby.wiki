@@ -1,3 +1,4 @@
+
 # Welcome to the mod_mruby wiki!
 ## What's mod_mruby
 mod_mruby - to provide an alternative to mod_lua.
@@ -49,25 +50,27 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
 
 * created /usr/local/apache/htdocs/test.mrb
 
-        require 'Apache'
-        
-        r = Apache::Request.new()
-        r.content_type = "text/html"
-        Apache.rputs("test<br>")
-        Apache.rputs("OK status= "+Apache::OK+"<BR>")
-        Apache.rputs("DECLINED status= "+Apache::DECLINED+"<BR>")
-        Apache.rputs("HTTP_OK status= "+Apache::HTTP_OK+"<BR>")
-        Apache.rputs("HTTP_SERVICE_UNAVAILABLE status= "+Apache::HTTP_SERVICE_UNAVAILABLE+"<BR>")
-        Apache.rputs("filename= "+r.filename+"<BR>")
-        Apache.rputs("uri= "+r.uri+"<BR>")
-        r.filename = "/usr/local/apache2.4/htdocs/index.html"
-        r.uri = "/ndex.html"
-        Apache.rputs("---- request_rec changed ----<br>")
-        Apache.rputs("filename= "+r.filename+"<BR>")
-        Apache.rputs("uri= "+r.uri+"<BR>")
-        Apache.rputs("content_type= "+r.content_type+"<BR>")
-        
-        Apache.return(Apache::OK)
+    ```ruby
+    require 'Apache'
+    
+    r = Apache::Request.new()
+    r.content_type = "text/html"
+    Apache.rputs("test<br>")
+    Apache.rputs("OK status= "+Apache::OK+"<BR>")
+    Apache.rputs("DECLINED status= "+Apache::DECLINED+"<BR>")
+    Apache.rputs("HTTP_OK status= "+Apache::HTTP_OK+"<BR>")
+    Apache.rputs("HTTP_SERVICE_UNAVAILABLE status= "+Apache::HTTP_SERVICE_UNAVAILABLE+"<BR>")
+    Apache.rputs("filename= "+r.filename+"<BR>")
+    Apache.rputs("uri= "+r.uri+"<BR>")
+    r.filename = "/usr/local/apache2.4/htdocs/index.html"
+    r.uri = "/ndex.html"
+    Apache.rputs("---- request_rec changed ----<br>")
+    Apache.rputs("filename= "+r.filename+"<BR>")
+    Apache.rputs("uri= "+r.uri+"<BR>")
+    Apache.rputs("content_type= "+r.content_type+"<BR>")
+    
+    Apache.return(Apache::OK)
+    ```
 
 * access to http://example.com/test.mrb
 
