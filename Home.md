@@ -1,4 +1,3 @@
-
 # Welcome to the mod_mruby wiki!
 ## What's mod_mruby
 mod_mruby - to provide an alternative to mod_lua.
@@ -72,7 +71,7 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
     Apache.return(Apache::OK)
     ```
 
-* access to http://example.com/test.mrb
+* access to http://example.com/
 
 ## Sample
 * [Function sleep](https://github.com/matsumoto-r/mod_mruby/wiki/Function-sleep)
