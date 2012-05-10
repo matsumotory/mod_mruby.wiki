@@ -52,6 +52,7 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
         require 'Apache'
         
         r = Apache::Request.new()
+        r.content_type = "text/html"
         Apache.rputs("test<br>")
         Apache.rputs("OK status= "+Apache::OK+"<BR>")
         Apache.rputs("DECLINED status= "+Apache::DECLINED+"<BR>")
@@ -64,6 +65,7 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
         Apache.rputs("---- request_rec changed ----<br>")
         Apache.rputs("filename= "+r.filename+"<BR>")
         Apache.rputs("uri= "+r.uri+"<BR>")
+        Apache.rputs("content_type= "+r.content_type+"<BR>")
         
         Apache.return(Apache::OK)
 
