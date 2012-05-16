@@ -73,11 +73,8 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
 
 * access to http://example.com/
 
-## Sample
-* [Function sleep](https://github.com/matsumoto-r/mod_mruby/wiki/Function-sleep)
+## Functions
+* [Functions Page](https://github.com/matsumoto-r/mod_mruby/wiki/Functions)
 
-* [Function rputs](https://github.com/matsumoto-r/mod_mruby/wiki/Function-rputs)
-
-* [Function errlogger](https://github.com/matsumoto-r/mod_mruby/wiki/Function-errlogger)
-
-* [Function syslogger](https://github.com/matsumoto-r/mod_mruby/wiki/Function-syslogger)
+## Data Structure
+* [Data Structure Page](https://github.com/matsumoto-r/mod_mruby/wiki/Data-Structure)
