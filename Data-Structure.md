@@ -7,22 +7,35 @@ It has a table which lets you do useful things with it.
 
 The member of the request_rec which be used by mod_mruby is as follows. 
 
-Member             | Type   | writable
-:-----------------:|:------:|---------:
-the_request        | String | yes
-protocol           | String | yes
-vlist_validator    | String | yes
-user               | String | yes
-ap_auth_type       | String | yes
-unparsed_uri       | String | yes
-uri                | String | yes
-filename           | String | yes
-canonical_filename | String | yes
-path_info          | String | yes
-args               | String | yes
-hostname           | String | no
-status_line        | String | no
-range              | String | no
-content_type       | String | no
-handler            | String | no
-content_encoding   | String | no
+Member             | Type    | writable
+-------------------|---------|---------
+the_request        | String  | yes
+protocol           | String  | yes
+vlist_validator    | String  | yes
+user               | String  | yes
+ap_auth_type       | String  | yes
+unparsed_uri       | String  | yes
+uri                | String  | yes
+filename           | String  | yes
+canonical_filename | String  | yes
+path_info          | String  | yes
+args               | String  | yes
+hostname           | String  | no
+status_line        | String  | no
+range              | String  | no
+content_type       | String  | no
+handler            | String  | no
+content_encoding   | String  | no
+assbackwards       | Integer | no
+proxyreq           | Integer | no
+header_only        | Integer | no
+proto_num          | Integer | no
+status             | Integer | no
+method_number      | Integer | no
+chunked            | Integer | no
+read_body          | Integer | no
+read_chunked       | Integer | no
+used_path_info     | Integer | no
+eos_sent           | Integer | no
+no_cache           | Integer | no
+no_local_copy      | Integer | no
