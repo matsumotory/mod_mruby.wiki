@@ -23,8 +23,8 @@ args               | String  | yes
 hostname           | String  | no
 status_line        | String  | no
 range              | String  | no
-content_type       | String  | no
-handler            | String  | no
+content_type       | String  | yes
+handler            | String  | yes
 content_encoding   | String  | no
 assbackwards       | Integer | no
 proxyreq           | Integer | no
@@ -39,3 +39,15 @@ used_path_info     | Integer | no
 eos_sent           | Integer | no
 no_cache           | Integer | no
 no_local_copy      | Integer | no
+
+## server_rec
+
+The server_rec is stored various bits of information about the server and its operations. 
+
+The member of the request_rec which be used by mod_mruby is as follows.
+
+Member             | Type    | writable
+-------------------|---------|---------
+error_fname        | String  | yes
+document_root      | String  | no
+loglevel           | Integer | yes
