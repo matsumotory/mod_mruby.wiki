@@ -25,6 +25,9 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
 ### Apache Restart
     /etc/init.d/httpd restart
 
+### Install Test
+* [Test Page](https://github.com/matsumoto-r/mod_mruby/wiki/Test)
+
 ## Example
 * Selecting vhost area like mod_vhost_alias(hook on translatename)
     ```ruby
@@ -54,9 +57,6 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
  
     Apache::return(Apache::OK)
     ```
-
-## Test
-* [Test Page](https://github.com/matsumoto-r/mod_mruby/wiki/Test)
 
 ## Functions
 * [Functions Page](https://github.com/matsumoto-r/mod_mruby/wiki/Functions)
