@@ -42,6 +42,15 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
     make reload
 
 ## Example
+* vhost selected like mod_vhost_alias
+    ```ruby
+    r = Apache::Request.new()
+    s = Apache::Server.new()
+
+    r.filename = s.docroot + "/" + r.hostname + "/" + r.uri
+
+    Apache::return(Apache::OK)
+    ```
 
 ## Test
 * [Test Page](https://github.com/matsumoto-r/mod_mruby/wiki/Test)
