@@ -2,7 +2,7 @@
 ## What's mod_mruby
 mod_mruby - to provide an alternative to mod_lua.
 
-Apache modules can be implemeted by mruby scripts on Apache HTTP Server installed mod_mruby.
+Apache modules can be implemeted by mruby scripts on Apache HTTP Server 2.2/2.4 installed mod_mruby.
 
 ## How to use
 ### 1. Download
