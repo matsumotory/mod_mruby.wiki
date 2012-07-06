@@ -42,7 +42,7 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
     make reload
 
 ## Example
-* vhost selected like mod_vhost_alias
+* Selecting vhost area like mod_vhost_alias
     ```ruby
     r = Apache::Request.new()
     s = Apache::Server.new()
@@ -51,6 +51,25 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
 
     Apache::return(Apache::OK)
     ```
+* Proxy balancer like mod_proxy
+    ```ruby
+    backends = [
+        "http://192.168.0.101:8888/",
+        "http://192.168.0.102:8888/",
+        "http://192.168.0.103:8888/",
+        "http://192.168.0.104:8888/",
+    ]
+ 
+    # write balancing algrism here.
+ 
+    r = Apache::Request.new()
+ 
+    r.handler  = "proxy-server"
+    r.proxyreq = Apache::PROXYREQ_REVERSE
+    r.filename = "proxy:" + backends[rand(backends.length)] + r.uri
+ 
+    Apache::return(Apache::OK)
+    ```ruby
 
 ## Test
 * [Test Page](https://github.com/matsumoto-r/mod_mruby/wiki/Test)
