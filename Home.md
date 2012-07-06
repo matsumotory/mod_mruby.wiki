@@ -22,10 +22,6 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
 
              mrubyTranslateNameMiddle /path/to/file.mrb
 
-* Apache restart
-
-        /usr/local/apache/bin/apachectl restart
-
 ### Compile, Install and Apache restart
     make reload
 
