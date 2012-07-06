@@ -69,7 +69,7 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
     r.filename = "proxy:" + backends[rand(backends.length)] + r.uri
  
     Apache::return(Apache::OK)
-    ```ruby
+    ```
 
 ## Test
 * [Test Page](https://github.com/matsumoto-r/mod_mruby/wiki/Test)
