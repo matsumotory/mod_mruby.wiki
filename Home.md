@@ -51,7 +51,7 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
 
     Apache::return(Apache::OK)
     ```
-* Proxy balancer like mod_proxy
+* Proxy balancer like mod_proxy_balancer
     ```ruby
     backends = [
         "http://192.168.0.101:8888/",
