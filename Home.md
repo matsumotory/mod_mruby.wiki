@@ -18,21 +18,9 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
         # remove comment out if you use .mrb as Web contens
         # AddHandler mruby-script .mrb
 
-    * hook mrb-script on ap_hook_translateName First phase
-
-             mrubyTranslateNameFirst /path/to/file.mrb
-
     * hook mrb-script on ap_hook_translateName Middle phase
 
              mrubyTranslateNameMiddle /path/to/file.mrb
-
-    * hook mrb-script on ap_hook_translateName last phase
-
-             mrubyTranslateNamelast /path/to/file.mrb
-
-    * hook mrb-script on ap_hook_handler phase
-
-             mrubyHandler /path/to/file.mrb
 
 * Apache restart
 
