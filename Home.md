@@ -41,6 +41,8 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
 ### Compile, Install and Apache restart
     make reload
 
+## Example
+
 ## Test
 * [Test Page](https://github.com/matsumoto-r/mod_mruby/wiki/Test)
 
