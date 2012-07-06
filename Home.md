@@ -60,7 +60,7 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server installe
         "http://192.168.0.104:8888/",
     ]
  
-    # write balancing algrism here.
+    # write balancing algorithm here.
  
     r = Apache::Request.new()
  
