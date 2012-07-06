@@ -5,6 +5,9 @@ mod_mruby - to provide an alternative to mod_lua.
 Apache modules can be implemeted by mruby scripts on Apache HTTP Server installed mod_mruby.
 
 ## How to use
+### Download
+    git clone git://github.com/matsumoto-r/mod_mruby.git
+
 ### Compile
     make
 
