@@ -20,12 +20,12 @@ filename           | String  | yes
 canonical_filename | String  | yes
 path_info          | String  | yes
 args               | String  | yes
-hostname           | String  | no
-status_line        | String  | no
-range              | String  | no
+hostname           | String  | yes
+status_line        | String  | yes
+range              | String  | yes
 content_type       | String  | yes
 handler            | String  | yes
-content_encoding   | String  | no
+content_encoding   | String  | yes
 assbackwards       | Integer | no
 proxyreq           | Integer | no
 header_only        | Integer | no
