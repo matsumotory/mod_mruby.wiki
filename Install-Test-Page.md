@@ -103,8 +103,8 @@
     Apache.rputs("test<br>")
     Apache.rputs("filename= "+r.filename+"<BR>")
     Apache.rputs("uri= "+r.uri+"<BR>")
-    r.filename = "/usr/local/apache2.4/htdocs/index.html"
-    r.uri = "/ndex.html"
+    r.filename = "/usr/local/apache2.4/htdocs/redirect.html"
+    r.uri = "/redirect.html"
     Apache.rputs("---- request_rec changed ----<br>")
     Apache.rputs("filename= "+r.filename+"<BR>")
     Apache.rputs("uri= "+r.uri+"<BR>")
