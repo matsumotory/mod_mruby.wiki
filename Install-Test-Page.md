@@ -17,7 +17,7 @@
     # access to http://example.com/test.mrb
     #
 
-    Apache.rputs("<b>Test Start.</b><br>")
+    Apache.rputs("<font color=red><b>Test Start.</b></font><br>")
     Apache.rputs("<br>")
     Apache.rputs("<b>Request Class Test</b><br>")
     r = Apache::Request.new()
@@ -25,7 +25,7 @@
     Apache.rputs("filename = "+r.filename+"<br>")
     Apache.rputs("uri = "+r.uri+"<br>")
     Apache.rputs("---- request_rec changed ----<br>")
-    r.filename = "/usr/local/apache2.4/htdocs/index.html"
+    r.filename = "/var/www/html/index.html"
     r.uri = "/index.html"
     Apache.rputs("filename = "+r.filename+"<br>")
     Apache.rputs("uri = "+r.uri+"<br>")
@@ -62,13 +62,27 @@
     Apache.rputs("<br>")
 
     Apache.rputs("<b>Headers_in Class Test</b><br>")
-    h = Apache::Headers_in.new()
-    Apache.rputs("Accept-Encoding = " + h["Accept-Encoding"] + "<br>")
-    h["Accept-Encoding"] = "gzip"
-    Apache.rputs("Accept-Encoding = " + h["Accept-Encoding"] + "<br>")
+    hi = Apache::Headers_in.new()
+    Apache.rputs("Accept-Encoding = " + hi["Accept-Encoding"] + "<br>")
+    hi["Accept-Encoding"] = "gzip"
+    Apache.rputs("Accept-Encoding = " + hi["Accept-Encoding"] + "<br>")
+    hiall = hi.headers_in_hash
+    Apache.rputs("headers_in hash size = " + hiall.size.to_s + "<br>")
+    hiall.each_key do |key|
+        Apache.rputs("headers_in key = \"" + key + "\" val = \"" + hiall[key] + "\"<br>")
+    end
     Apache.rputs("<br>")
 
-    Apache.rputs("<b>Test Complete. Wellcome to mod_mruby world!!</b><br>")
+    Apache.rputs("<b>Headers_out Class Test</b><br>")
+    ho = Apache::Headers_out.new()
+    hoall = ho.headers_out_hash
+    Apache.rputs("headers_out hash size = " + hoall.size.to_s + "<br>")
+    hoall.each_key do |key|
+        Apache.rputs("headers_in key = \"" + key + "\" val = \"" + hoall[key] + "\"<br>")
+    end
+    Apache.rputs("<br>")
+
+    Apache.rputs("<font color=red><b>Test Complete. Wellcome to mod_mruby world!!</b></font><br>")
 
     Apache.return(Apache::OK)
     ```
