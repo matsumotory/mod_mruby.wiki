@@ -69,7 +69,7 @@
     hiall = hi.headers_in_hash
     Apache.rputs("headers_in hash size = " + hiall.size.to_s + "<br>")
     hiall.each_key do |key|
-        Apache.rputs("headers_in key = \"" + key + "\" val = \"" + hiall[key] + "\"<br>")
+        Apache.rputs("headers_in key = \\"" + key + "\" val = \\"" + hiall[key] + "\"<br>")
     end
     Apache.rputs("<br>")
 
@@ -78,7 +78,7 @@
     hoall = ho.headers_out_hash
     Apache.rputs("headers_out hash size = " + hoall.size.to_s + "<br>")
     hoall.each_key do |key|
-        Apache.rputs("headers_in key = \"" + key + "\" val = \"" + hoall[key] + "\"<br>")
+        Apache.rputs("headers_in key = \\"" + key + "\" val = \\"" + hoall[key] + "\"<br>")
     end
     Apache.rputs("<br>")
 
