@@ -10,7 +10,7 @@
     Syntax        : mrubyPostReadRequestFirst /path/to/script.mrb
     Type          : RUN_ALL
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyPostReadRequestMiddle Derective
 
@@ -20,7 +20,7 @@
     Syntax        : mrubyPostReadRequestMiddle /path/to/script.mrb
     Type          : RUN_ALL
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyPostReadRequestLast Derective
 
@@ -30,7 +30,7 @@
     Syntax        : mrubyPostReadRequestLast /path/to/script.mrb
     Type          : RUN_ALL
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 
 ## mrubyQuickHandlerFirst Derective
@@ -41,7 +41,7 @@
     Syntax        : mrubyQuickHandlerFirst /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyQuickHandlerMiddle Derective
 
@@ -51,7 +51,7 @@
     Syntax        : mrubyQuickHandlerMiddle /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyQuickHandlerLast Derective
 
@@ -61,7 +61,7 @@
     Syntax        : mrubyQuickHandlerLast /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 
 ## mrubyTranslateNameFirst Derective
@@ -72,7 +72,7 @@
     Syntax        : mrubyTranslateNameFirst /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyTranslateNameMiddle Derective
 
@@ -82,7 +82,7 @@
     Syntax        : mrubyTranslateNameMiddle /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyTranslateNameLast Derective
 
@@ -92,7 +92,7 @@
     Syntax        : mrubyTranslateNameLast /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 
 ## mrubyMapToStorageFirst Derective
@@ -103,7 +103,7 @@
     Syntax        : mrubyMapToStorageFirst /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyMapToStorageMiddle Derective
 
@@ -113,7 +113,7 @@
     Syntax        : mrubyMapToStorageMiddle /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyMapToStorageLast Derective
 
@@ -123,7 +123,7 @@
     Syntax        : mrubyMapToStorageLast /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 
 ## mrubyAccessCheckerFirst Derective
@@ -134,7 +134,7 @@
     Syntax        : mrubyAccessCheckerFirst /path/to/script.mrb
     Type          : RUN_ALL
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyAccessCheckerMiddle Derective
 
@@ -144,7 +144,7 @@
     Syntax        : mrubyAccessCheckerMiddle /path/to/script.mrb
     Type          : RUN_ALL
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyAccessCheckerLast Derective
 
@@ -154,7 +154,7 @@
     Syntax        : mrubyAccessCheckerLast /path/to/script.mrb
     Type          : RUN_ALL
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 
 ## mrubyCheckUserIdFirst Derective
@@ -165,7 +165,7 @@
     Syntax        : mrubyCheckUserIdFirst /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyCheckUserIdMiddle Derective
 
@@ -175,7 +175,7 @@
     Syntax        : mrubyCheckUserIdMiddle /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyCheckUserIdLast Derective
 
@@ -185,7 +185,7 @@
     Syntax        : mrubyCheckUserIdLast /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 
 ## mrubyAuthCheckerFirst Derective
@@ -196,7 +196,7 @@
     Syntax        : mrubyAuthCheckerFirst /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyAuthCheckerMiddle Derective
 
@@ -206,7 +206,7 @@
     Syntax        : mrubyAuthCheckerMiddle /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyAuthCheckerLast Derective
 
@@ -216,7 +216,7 @@
     Syntax        : mrubyAuthCheckerLast /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 
 ## mrubyFixupsFirst Derective
@@ -227,7 +227,7 @@
     Syntax        : mrubyFixupsFirst /path/to/script.mrb
     Type          : RUN_ALL
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyFixupsMiddle Derective
 
@@ -237,7 +237,7 @@
     Syntax        : mrubyFixupsMiddle /path/to/script.mrb
     Type          : RUN_ALL
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyFixupsLast Derective
 
@@ -247,7 +247,7 @@
     Syntax        : mrubyFixupsLast /path/to/script.mrb
     Type          : RUN_ALL
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 
 ## mrubyInsertFilterFirst Derective
@@ -258,7 +258,7 @@
     Syntax        : mrubyInsertFilterFirst /path/to/script.mrb
     Type          : VOID
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyInsertFilterMiddle Derective
 
@@ -268,7 +268,7 @@
     Syntax        : mrubyInsertFilterMiddle /path/to/script.mrb
     Type          : VOID
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyInsertFilterLast Derective
 
@@ -278,7 +278,7 @@
     Syntax        : mrubyInsertFilterLast /path/to/script.mrb
     Type          : VOID
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 
 ## mrubyHandler Derective
@@ -289,7 +289,7 @@
     Syntax        : mrubyHandler /path/to/script.mrb
     Type          : RUN_FIRST
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 
 ## mrubyLogTransactionFirst Derective
@@ -300,7 +300,7 @@
     Syntax        : mrubyLogTransactionFirst /path/to/script.mrb
     Type          : RUN_ALL
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyLogTransactionMiddle Derective
 
@@ -310,7 +310,7 @@
     Syntax        : mrubyLogTransactionMiddle /path/to/script.mrb
     Type          : RUN_ALL
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 ## mrubyLogTransactionLast Derective
 
@@ -320,7 +320,7 @@
     Syntax        : mrubyLogTransactionLast /path/to/script.mrb
     Type          : RUN_ALL
     Module        : mod_mruby
-    Compatibility : 2.2.3 , 2.4
+    Compatibility : 2.2 , 2.4
 
 
 
