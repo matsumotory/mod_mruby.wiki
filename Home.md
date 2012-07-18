@@ -61,6 +61,8 @@ Apache modules can be implemeted by mruby scripts on Apache HTTP Server 2.2/2.4 
     Apache::return(Apache::OK)
     ```
 
+## Directive
+* [Directive Page](https://github.com/matsumoto-r/mod_mruby/wiki/Directive)
 ## Functions
 * [Functions Page](https://github.com/matsumoto-r/mod_mruby/wiki/Functions)
 
