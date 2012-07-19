@@ -82,6 +82,26 @@
     end
     Apache.rputs("<br>")
 
+    Apache.rputs("<b>Scoreboard Class Test</b><br>")
+    wc = Apache::Scoreboard.new()
+    Apache.rputs("child pid = " + wc.pid.to_s + "<br>")
+    Apache.rputs("thread limit = " + wc.thread_limit.to_s + "<br>")
+    Apache.rputs("server limit = " + wc.server_limit.to_s + "<br>")
+    Apache.rputs("total kbyte = " + wc.total_kbyte.to_s + "<br>")
+    Apache.rputs("total access = " + wc.total_access.to_s + "<br>")
+    Apache.rputs("restart time = " + wc.restart_time.to_s + "<br>")
+    Apache.rputs("uptime = " + wc.uptime.to_s + "<br>")
+    Apache.rputs("access counter = " + wc.access_counter(wc.pid).to_s + "<br>")
+    Apache.rputs("scoreboard status hash size = " + wc.status.size.to_s + "<br>")
+    wc.status.each_key do |key|
+        Apache.rputs("scoreboard key = \"" + key + "\" val = \"" + wc.status[key] + "\"<br>")
+    end
+    Apache.rputs("scoreboard counter hash size = " + wc.counter.size.to_s + "<br>")
+    wc.counter.each_key do |key|
+        Apache.rputs("scoreboard key = \"" + key + "\" val = \"" + wc.counter[key].to_s + "\"<br>")
+    end
+    Apache.rputs("<br>")
+
     Apache.rputs("<font color=red><b>Test Complete. Wellcome to mod_mruby world!!</b></font><br>")
 
     Apache.return(Apache::OK)
