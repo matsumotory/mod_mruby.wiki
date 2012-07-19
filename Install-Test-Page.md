@@ -94,7 +94,7 @@
     Apache.rputs("access counter = " + wc.access_counter(wc.pid).to_s + "<br>")
     Apache.rputs("scoreboard status hash size = " + wc.status.size.to_s + "<br>")
     wc.status.each_key do |key|
-        Apache.rputs("scoreboard key = \"" + key + "\" val = \"" + wc.status[key] + "\"<br>")
+        Apache.rputs("scoreboard key = \\"" + key + "\" val = \\"" + wc.status[key] + "\"<br>")
     end
     Apache.rputs("scoreboard counter hash size = " + wc.counter.size.to_s + "<br>")
     wc.counter.each_key do |key|
