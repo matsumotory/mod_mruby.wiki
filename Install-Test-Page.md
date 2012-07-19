@@ -69,7 +69,7 @@
     hiall = hi.headers_in_hash
     Apache.rputs("headers_in hash size = " + hiall.size.to_s + "<br>")
     hiall.each_key do |key|
-        Apache.rputs("headers_in key = \\"" + key + "\" val = \\"" + hiall[key] + "\"<br>")
+        Apache.rputs("headers_in key = " + key + " val = " + hiall[key] + "<br>")
     end
     Apache.rputs("<br>")
 
@@ -78,7 +78,7 @@
     hoall = ho.headers_out_hash
     Apache.rputs("headers_out hash size = " + hoall.size.to_s + "<br>")
     hoall.each_key do |key|
-        Apache.rputs("headers_in key = \\"" + key + "\" val = \\"" + hoall[key] + "\"<br>")
+        Apache.rputs("headers_in key = " + key + " val = " + hoall[key] + "<br>")
     end
     Apache.rputs("<br>")
 
@@ -94,11 +94,11 @@
     Apache.rputs("access counter = " + wc.access_counter(wc.pid).to_s + "<br>")
     Apache.rputs("scoreboard status hash size = " + wc.status.size.to_s + "<br>")
     wc.status.each_key do |key|
-        Apache.rputs("scoreboard key = \\"" + key + "\" val = \\"" + wc.status[key] + "\"<br>")
+        Apache.rputs("scoreboard key = " + key + " val = " + wc.status[key] + "<br>")
     end
     Apache.rputs("scoreboard counter hash size = " + wc.counter.size.to_s + "<br>")
     wc.counter.each_key do |key|
-        Apache.rputs("scoreboard key = \"" + key + "\" val = \"" + wc.counter[key].to_s + "\"<br>")
+        Apache.rputs("scoreboard key = " + key + " val = " + wc.counter[key].to_s + "<br>")
     end
     Apache.rputs("<br>")
 
