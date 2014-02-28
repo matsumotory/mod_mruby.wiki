@@ -169,6 +169,9 @@ curl http://127.0.0.1/mruby-test
     Apache::return(Apache::OK)
     ```
 
+## Install Test
+* [Install Test Page](https://github.com/matsumoto-r/mod_mruby/wiki/Install-Test-Page)
+
 ## Functions
 * [Functions Page](https://github.com/matsumoto-r/mod_mruby/wiki/Functions)
 
@@ -179,12 +182,3 @@ curl http://127.0.0.1/mruby-test
 under the MIT License:
 
 * http://www.opensource.org/licenses/mit-license.php
-
-## Install Test
-* [Install Test Page](https://github.com/matsumoto-r/mod_mruby/wiki/Install-Test-Page)
-
-## Functions
-* [Functions Page](https://github.com/matsumoto-r/mod_mruby/wiki/Functions)
-
-## Data Structure
-* [Data Structure Page](https://github.com/matsumoto-r/mod_mruby/wiki/Data-Structure)
