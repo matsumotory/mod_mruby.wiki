@@ -1,7 +1,7 @@
 # Directives
 ## Writing Hooks by a Directive
 ### General
-Hook your ruby script each pahses. See [directives](https://github.com/matsumoto-r/ngx_mruby/wiki/Directives#wiki-directives).
+Hook your ruby script each pahses. See [directives](https://github.com/matsumoto-r/mod_mruby/wiki/Directives#wiki-directive).
 #### Set file path
 ```apache
 <Location /hello>
