@@ -1,4 +1,31 @@
 # Directives
+## Writing Hooks by a Directive
+### General
+Hook your ruby script each pahses. See [directives](https://github.com/matsumoto-r/ngx_mruby/wiki/Directives#wiki-directives).
+#### Set file path
+```apache
+<Location /hello>
+    mrubyHandlerMiddle /path/to/hello.rb
+</Location>
+```
+#### Set file path and code cached
+```apache
+<Location /hello>
+    mrubyHandlerMiddle /path/to/hello.rb cache
+</Location>
+```
+#### Set inline code and code cached
+```apache
+<Location /hello>
+    mrubyHandlerMiddleCode 'Apache.echo "hello world!"'
+</Location>
+```
+#### Add handler
+```apache
+<Location /mruby-program
+    AddHandler mruby-script .rb
+</Location>  
+```
 ## Directive
 
 The Directive which be implemented by mod_mruby is as follows. 
