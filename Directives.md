@@ -3,51 +3,51 @@
 
 The Directive which be implemented by mod_mruby is as follows. 
 
-Directive                    |Hook Function               |Hook Ordering       
+Directive                    |Hook Function               |Hook Ordering       | arg 1 | arg 2(optinal)
 -----------------------------|----------------------------|---------------------
-mrubyHandler                 |ap_hook_handler             |APR_HOOK_REALLY_FIRST
-mrubyHandlerFirst       |ap_hook_handler       |APR_HOOK_FIRST
-mrubyHandlerMiddle      |ap_hook_handler       |APR_HOOK_MIDDLE
-mrubyHandlerLast        |ap_hook_handler       |APR_HOOK_LAST
-mrubyPostConfigFirst    |ap_hook_post_config   |APR_HOOK_FIRST
-mrubyPostConfigMiddle   |ap_hook_post_config   |APR_HOOK_MIDDLE
-mrubyPostConfigLast     |ap_hook_post_config   |APR_HOOK_LAST
-mrubyChildInitFirst    |ap_hook_child_init   |APR_HOOK_FIRST
-mrubyChildInitMiddle   |ap_hook_child_init   |APR_HOOK_MIDDLE
-mrubyChildInitLast     |ap_hook_child_init   |APR_HOOK_LAST
-mrubyPostReadRequestFirst    |ap_hook_post_read_request   |APR_HOOK_FIRST
-mrubyPostReadRequestMiddle   |ap_hook_post_read_request   |APR_HOOK_MIDDLE
-mrubyPostReadRequestLast     |ap_hook_post_read_request   |APR_HOOK_LAST
-mrubyQuickHandlerFirst       |ap_hook_quick_handler       |APR_HOOK_FIRST
-mrubyQuickHandlerMiddle      |ap_hook_quick_handler       |APR_HOOK_MIDDLE
-mrubyQuickHandlerLast        |ap_hook_quick_handler       |APR_HOOK_LAST
-mrubyTranslateNameFirst      |ap_hook_translate_name      |APR_HOOK_FIRST
-mrubyTranslateNameMiddle     |ap_hook_translate_name      |APR_HOOK_MIDDLE
-mrubyTranslateNameLast       |ap_hook_translate_name      |APR_HOOK_LAST
-mrubyMapToStorageFirst       |ap_hook_map_to_storage      |APR_HOOK_FIRST
-mrubyMapToStorageMiddle      |ap_hook_map_to_storage      |APR_HOOK_MIDDLE
-mrubyMapToStorageLast        |ap_hook_map_to_storage      |APR_HOOK_LAST
-mrubyAccessCheckerFirst      |ap_hook_access_checker      |APR_HOOK_FIRST
-mrubyAccessCheckerMiddle     |ap_hook_access_checker      |APR_HOOK_MIDDLE
-mrubyAccessCheckerLast       |ap_hook_access_checker      |APR_HOOK_LAST
-mrubyCheckUserIdFirst        |ap_hook_check_user_id       |APR_HOOK_FIRST
-mrubyCheckUserIdMiddle       |ap_hook_check_user_id       |APR_HOOK_MIDDLE
-mrubyCheckUserIdLast         |ap_hook_check_user_id       |APR_HOOK_LAST
-mrubyAuthCheckerFirst        |ap_hook_auth_checker        |APR_HOOK_FIRST
-mrubyAuthCheckerMiddle       |ap_hook_auth_checker        |APR_HOOK_MIDDLE
-mrubyAuthCheckerLast         |ap_hook_auth_checker        |APR_HOOK_LAST
-mrubyFixupsFirst             |ap_hook_fixups              |APR_HOOK_FIRST
-mrubyFixupsMiddle            |ap_hook_fixups              |APR_HOOK_MIDDLE
-mrubyFixupsLast              |ap_hook_fixups              |APR_HOOK_LAST
-mrubyInsertFilterFirst       |ap_hook_insert_filter       |APR_HOOK_FIRST
-mrubyInsertFilterMiddle      |ap_hook_insert_filter       |APR_HOOK_MIDDLE
-mrubyInsertFilterLast        |ap_hook_insert_filter       |APR_HOOK_LAST
-mrubyLogTransactionFirst     |ap_hook_log_transaction     |APR_HOOK_FIRST
-mrubyLogTransactionMiddle    |ap_hook_log_transaction     |APR_HOOK_MIDDLE
-mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
-mrubyAuthnCheckPassword | auth phase| -
-mrubyAuthnGetRealmHash | auth phase| -
-mrubyOutputFilter | output filter phase | -
+mrubyHandler                 |ap_hook_handler             |APR_HOOK_REALLY_FIRST| file path | "cache"
+mrubyHandlerFirst       |ap_hook_handler       |APR_HOOK_FIRST| file path | "cache"
+mrubyHandlerMiddle      |ap_hook_handler       |APR_HOOK_MIDDLE| file path | "cache"
+mrubyHandlerLast        |ap_hook_handler       |APR_HOOK_LAST| file path | "cache"
+mrubyPostConfigFirst    |ap_hook_post_config   |APR_HOOK_FIRST| file path | "cache"
+mrubyPostConfigMiddle   |ap_hook_post_config   |APR_HOOK_MIDDLE| file path | "cache"
+mrubyPostConfigLast     |ap_hook_post_config   |APR_HOOK_LAST| file path | "cache"
+mrubyChildInitFirst    |ap_hook_child_init   |APR_HOOK_FIRST| file path | "cache"
+mrubyChildInitMiddle   |ap_hook_child_init   |APR_HOOK_MIDDLE| file path | "cache"
+mrubyChildInitLast     |ap_hook_child_init   |APR_HOOK_LAST| file path | "cache"
+mrubyPostReadRequestFirst    |ap_hook_post_read_request   |APR_HOOK_FIRST| file path | "cache"
+mrubyPostReadRequestMiddle   |ap_hook_post_read_request   |APR_HOOK_MIDDLE| file path | "cache"
+mrubyPostReadRequestLast     |ap_hook_post_read_request   |APR_HOOK_LAST| file path | "cache"
+mrubyQuickHandlerFirst       |ap_hook_quick_handler       |APR_HOOK_FIRST| file path | "cache"
+mrubyQuickHandlerMiddle      |ap_hook_quick_handler       |APR_HOOK_MIDDLE| file path | "cache"
+mrubyQuickHandlerLast        |ap_hook_quick_handler       |APR_HOOK_LAST| file path | "cache"
+mrubyTranslateNameFirst      |ap_hook_translate_name      |APR_HOOK_FIRST| file path | "cache"
+mrubyTranslateNameMiddle     |ap_hook_translate_name      |APR_HOOK_MIDDLE| file path | "cache"
+mrubyTranslateNameLast       |ap_hook_translate_name      |APR_HOOK_LAST| file path | "cache"
+mrubyMapToStorageFirst       |ap_hook_map_to_storage      |APR_HOOK_FIRST| file path | "cache"
+mrubyMapToStorageMiddle      |ap_hook_map_to_storage      |APR_HOOK_MIDDLE| file path | "cache"
+mrubyMapToStorageLast        |ap_hook_map_to_storage      |APR_HOOK_LAST| file path | "cache"
+mrubyAccessCheckerFirst      |ap_hook_access_checker      |APR_HOOK_FIRST| file path | "cache"
+mrubyAccessCheckerMiddle     |ap_hook_access_checker      |APR_HOOK_MIDDLE| file path | "cache"
+mrubyAccessCheckerLast       |ap_hook_access_checker      |APR_HOOK_LAST| file path | "cache"
+mrubyCheckUserIdFirst        |ap_hook_check_user_id       |APR_HOOK_FIRST| file path | "cache"
+mrubyCheckUserIdMiddle       |ap_hook_check_user_id       |APR_HOOK_MIDDLE| file path | "cache"
+mrubyCheckUserIdLast         |ap_hook_check_user_id       |APR_HOOK_LAST| file path | "cache"
+mrubyAuthCheckerFirst        |ap_hook_auth_checker        |APR_HOOK_FIRST| file path | "cache"
+mrubyAuthCheckerMiddle       |ap_hook_auth_checker        |APR_HOOK_MIDDLE| file path | "cache"
+mrubyAuthCheckerLast         |ap_hook_auth_checker        |APR_HOOK_LAST| file path | "cache"
+mrubyFixupsFirst             |ap_hook_fixups              |APR_HOOK_FIRST| file path | "cache"
+mrubyFixupsMiddle            |ap_hook_fixups              |APR_HOOK_MIDDLE| file path | "cache"
+mrubyFixupsLast              |ap_hook_fixups              |APR_HOOK_LAST| file path | "cache"
+mrubyInsertFilterFirst       |ap_hook_insert_filter       |APR_HOOK_FIRST| file path | "cache"
+mrubyInsertFilterMiddle      |ap_hook_insert_filter       |APR_HOOK_MIDDLE| file path | "cache"
+mrubyInsertFilterLast        |ap_hook_insert_filter       |APR_HOOK_LAST| file path | "cache"
+mrubyLogTransactionFirst     |ap_hook_log_transaction     |APR_HOOK_FIRST| file path | "cache"
+mrubyLogTransactionMiddle    |ap_hook_log_transaction     |APR_HOOK_MIDDLE| file path | "cache"
+mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST| file path | "cache"
+mrubyAuthnCheckPassword | auth phase| -| file path | "cache"
+mrubyAuthnGetRealmHash | auth phase| -| file path | "cache"
+mrubyOutputFilter | output filter phase | -| file path | "cache"
 
 ### Hook Ordering
 
