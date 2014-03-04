@@ -20,6 +20,7 @@ Hook your ruby script each pahses. See [directives](https://github.com/matsumoto
     mrubyHandlerMiddleCode 'Apache.echo "hello world!"'
 </Location>
 ```
+### Exceptional
 #### Add handler
 ```apache
 <Location /mruby-program>
