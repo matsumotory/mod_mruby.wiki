@@ -4,7 +4,7 @@
 The Directive which be implemented by mod_mruby is as follows. 
 
 Directive                    |Hook Function               |Hook Ordering       | arg 1 | arg 2(optinal)
------------------------------|----------------------------|---------------------
+-----------------------------|----------------------------|---------------------|---|---
 mrubyHandler                 |ap_hook_handler             |APR_HOOK_REALLY_FIRST| file path | "cache"
 mrubyHandlerFirst       |ap_hook_handler       |APR_HOOK_FIRST| file path | "cache"
 mrubyHandlerMiddle      |ap_hook_handler       |APR_HOOK_MIDDLE| file path | "cache"
