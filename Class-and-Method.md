@@ -1,5 +1,5 @@
 # Class for mod_mruby
-
+### Default
 - [Kernel Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-kernel)
 - [Apache Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-apache)
 - [Apache::Request Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-apacherequest)
@@ -24,6 +24,11 @@
 - [Userdata Class](https://github.com/matsumoto-r/mruby-userdata)
 - [mod_mruby Extended Class](https://github.com/matsumoto-r/mruby-mod-mruby-ext)
 - [OnigRegexp Class and Regexp Engine](https://github.com/mattn/mruby-onig-regexp)
+
+### Extra(commented out in build_config.rb)
+- [Discout Class for markdown](https://github.com/matsumoto-r/mruby-discount)
+- [Capability Class for Linux Capability](https://github.com/matsumoto-r/mruby-capability)
+- [Cgroup Class for Linux Cgroups](https://github.com/matsumoto-r/mruby-cgroup)
 
 ## Kernel
 ## Apache
