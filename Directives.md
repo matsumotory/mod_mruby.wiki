@@ -22,7 +22,7 @@ Hook your ruby script each pahses. See [directives](https://github.com/matsumoto
 ```
 #### Add handler
 ```apache
-<Location /mruby-program
+<Location /mruby-program>
     AddHandler mruby-script .rb
 </Location>  
 ```
