@@ -1,5 +1,4 @@
-# Derective and Hook Functions
-
+# Derectives
 ## Derective
 
 The Derective which be implemented by mod_mruby is as follows. 
