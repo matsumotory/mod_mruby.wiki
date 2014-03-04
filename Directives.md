@@ -1,9 +1,9 @@
-# Derectives
-## Derective
+# Directives
+## Directive
 
-The Derective which be implemented by mod_mruby is as follows. 
+The Directive which be implemented by mod_mruby is as follows. 
 
-Derective                    |Hook Function               |Hook Ordering
+Directive                    |Hook Function               |Hook Ordering
 -----------------------------|----------------------------|---------------------
 mrubyPostReadRequestFirst    |ap_hook_post_read_request   |APR_HOOK_FIRST
 mrubyPostReadRequestMiddle   |ap_hook_post_read_request   |APR_HOOK_MIDDLE
@@ -49,10 +49,9 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
 
 * APR_HOOK_REALLY_LAST ・・・ run this hook last, after EVERYTHING
 
-## Hook Functions
-# Directive
+## Directive
 
-## mrubyPostReadRequestFirst Derective
+#### mrubyPostReadRequestFirst
 
     Description   : Provide a hook for the post_read_request phase of request processing
     Hook Function : post_read_request
@@ -62,7 +61,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyPostReadRequestMiddle Derective
+#### mrubyPostReadRequestMiddle
 
     Description   : Provide a hook for the post_read_request phase of request processing
     Hook Function : post_read_request
@@ -72,7 +71,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyPostReadRequestLast Derective
+#### mrubyPostReadRequestLast
 
     Description   : Provide a hook for the post_read_request phase of request processing
     Hook Function : post_read_request
@@ -83,7 +82,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Compatibility : 2.2 , 2.4
 
 
-## mrubyQuickHandlerFirst Derective
+#### mrubyQuickHandlerFirst
 
     Description   : Provide a hook for the quick_handler phase of request processing
     Hook Function : quick_handler
@@ -93,7 +92,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyQuickHandlerMiddle Derective
+#### mrubyQuickHandlerMiddle
 
     Description   : Provide a hook for the quick_handler phase of request processing
     Hook Function : quick_handler
@@ -103,7 +102,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyQuickHandlerLast Derective
+#### mrubyQuickHandlerLast
 
     Description   : Provide a hook for the quick_handler phase of request processing
     Hook Function : quick_handler
@@ -114,7 +113,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Compatibility : 2.2 , 2.4
 
 
-## mrubyTranslateNameFirst Derective
+#### mrubyTranslateNameFirst
 
     Description   : Provide a hook for the translate_name phase of request processing
     Hook Function : translate_name
@@ -124,7 +123,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyTranslateNameMiddle Derective
+#### mrubyTranslateNameMiddle
 
     Description   : Provide a hook for the translate_name phase of request processing
     Hook Function : translate_name
@@ -134,7 +133,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyTranslateNameLast Derective
+#### mrubyTranslateNameLast
 
     Description   : Provide a hook for the translate_name phase of request processing
     Hook Function : translate_name
@@ -145,7 +144,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Compatibility : 2.2 , 2.4
 
 
-## mrubyMapToStorageFirst Derective
+#### mrubyMapToStorageFirst
 
     Description   : Provide a hook for the map_to_storage phase of request processing
     Hook Function : map_to_storage
@@ -155,7 +154,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyMapToStorageMiddle Derective
+#### mrubyMapToStorageMiddle
 
     Description   : Provide a hook for the map_to_storage phase of request processing
     Hook Function : map_to_storage
@@ -165,7 +164,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyMapToStorageLast Derective
+#### mrubyMapToStorageLast
 
     Description   : Provide a hook for the map_to_storage phase of request processing
     Hook Function : map_to_storage
@@ -176,7 +175,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Compatibility : 2.2 , 2.4
 
 
-## mrubyAccessCheckerFirst Derective
+#### mrubyAccessCheckerFirst
 
     Description   : Provide a hook for the access_checker phase of request processing
     Hook Function : access_checker
@@ -186,7 +185,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyAccessCheckerMiddle Derective
+#### mrubyAccessCheckerMiddle
 
     Description   : Provide a hook for the access_checker phase of request processing
     Hook Function : access_checker
@@ -196,7 +195,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyAccessCheckerLast Derective
+#### mrubyAccessCheckerLast
 
     Description   : Provide a hook for the access_checker phase of request processing
     Hook Function : access_checker
@@ -207,7 +206,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Compatibility : 2.2 , 2.4
 
 
-## mrubyCheckUserIdFirst Derective
+#### mrubyCheckUserIdFirst
 
     Description   : Provide a hook for the check_user_id phase of request processing
     Hook Function : check_user_id
@@ -217,7 +216,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyCheckUserIdMiddle Derective
+#### mrubyCheckUserIdMiddle
 
     Description   : Provide a hook for the check_user_id phase of request processing
     Hook Function : check_user_id
@@ -227,7 +226,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyCheckUserIdLast Derective
+#### mrubyCheckUserIdLast
 
     Description   : Provide a hook for the check_user_id phase of request processing
     Hook Function : check_user_id
@@ -238,7 +237,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Compatibility : 2.2 , 2.4
 
 
-## mrubyAuthCheckerFirst Derective
+#### mrubyAuthCheckerFirst
 
     Description   : Provide a hook for the auth_checker phase of request processing
     Hook Function : auth_checker
@@ -248,7 +247,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyAuthCheckerMiddle Derective
+#### mrubyAuthCheckerMiddle
 
     Description   : Provide a hook for the auth_checker phase of request processing
     Hook Function : auth_checker
@@ -258,7 +257,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyAuthCheckerLast Derective
+#### mrubyAuthCheckerLast
 
     Description   : Provide a hook for the auth_checker phase of request processing
     Hook Function : auth_checker
@@ -269,7 +268,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Compatibility : 2.2 , 2.4
 
 
-## mrubyFixupsFirst Derective
+#### mrubyFixupsFirst
 
     Description   : Provide a hook for the fixups phase of request processing
     Hook Function : fixups
@@ -279,7 +278,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyFixupsMiddle Derective
+#### mrubyFixupsMiddle
 
     Description   : Provide a hook for the fixups phase of request processing
     Hook Function : fixups
@@ -331,7 +330,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Compatibility : 2.2 , 2.4
 
 
-## mrubyHandler Derective
+#### mrubyHandler
 
     Description   : Provide a hook for the handler phase of request processing
     Hook Function : handler
@@ -342,7 +341,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Compatibility : 2.2 , 2.4
 
 
-## mrubyLogTransactionFirst Derective
+#### mrubyLogTransactionFirst
 
     Description   : Provide a hook for the log_transaction phase of request processing
     Hook Function : log_transaction
@@ -352,7 +351,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyLogTransactionMiddle Derective
+#### mrubyLogTransactionMiddle
 
     Description   : Provide a hook for the log_transaction phase of request processing
     Hook Function : log_transaction
@@ -362,7 +361,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Module        : mod_mruby
     Compatibility : 2.2 , 2.4
 
-## mrubyLogTransactionLast Derective
+#### mrubyLogTransactionLast
 
     Description   : Provide a hook for the log_transaction phase of request processing
     Hook Function : log_transaction
@@ -373,7 +372,7 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
     Compatibility : 2.2 , 2.4
 
 
-#### About VOID, RUN_ALL and RUN_FIRST
+### About VOID, RUN_ALL and RUN_FIRST
 * VOID ・・・ Implement a hook that has no return code, and therefore runs all of the registered functions.
 
 * RUN_ALL ・・・ Implement a hook that runs until one of the functions returns something other than OK or DECLINE.
