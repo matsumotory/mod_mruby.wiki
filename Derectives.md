@@ -50,6 +50,328 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
 * APR_HOOK_REALLY_LAST ・・・ run this hook last, after EVERYTHING
 
 ## Hook Functions
+# Directive
+
+## mrubyPostReadRequestFirst Derective
+
+    Description   : Provide a hook for the post_read_request phase of request processing
+    Hook Function : post_read_request
+    Hook Ordering : APR_HOOK_FIRST
+    Syntax        : mrubyPostReadRequestFirst /path/to/script.mrb
+    Type          : RUN_ALL
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyPostReadRequestMiddle Derective
+
+    Description   : Provide a hook for the post_read_request phase of request processing
+    Hook Function : post_read_request
+    Hook Ordering : APR_HOOK_MIDDLE
+    Syntax        : mrubyPostReadRequestMiddle /path/to/script.mrb
+    Type          : RUN_ALL
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyPostReadRequestLast Derective
+
+    Description   : Provide a hook for the post_read_request phase of request processing
+    Hook Function : post_read_request
+    Hook Ordering : APR_HOOK_Last
+    Syntax        : mrubyPostReadRequestLast /path/to/script.mrb
+    Type          : RUN_ALL
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+
+## mrubyQuickHandlerFirst Derective
+
+    Description   : Provide a hook for the quick_handler phase of request processing
+    Hook Function : quick_handler
+    Hook Ordering : APR_HOOK_FIRST
+    Syntax        : mrubyQuickHandlerFirst /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyQuickHandlerMiddle Derective
+
+    Description   : Provide a hook for the quick_handler phase of request processing
+    Hook Function : quick_handler
+    Hook Ordering : APR_HOOK_MIDDLE
+    Syntax        : mrubyQuickHandlerMiddle /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyQuickHandlerLast Derective
+
+    Description   : Provide a hook for the quick_handler phase of request processing
+    Hook Function : quick_handler
+    Hook Ordering : APR_HOOK_Last
+    Syntax        : mrubyQuickHandlerLast /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+
+## mrubyTranslateNameFirst Derective
+
+    Description   : Provide a hook for the translate_name phase of request processing
+    Hook Function : translate_name
+    Hook Ordering : APR_HOOK_FIRST
+    Syntax        : mrubyTranslateNameFirst /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyTranslateNameMiddle Derective
+
+    Description   : Provide a hook for the translate_name phase of request processing
+    Hook Function : translate_name
+    Hook Ordering : APR_HOOK_MIDDLE
+    Syntax        : mrubyTranslateNameMiddle /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyTranslateNameLast Derective
+
+    Description   : Provide a hook for the translate_name phase of request processing
+    Hook Function : translate_name
+    Hook Ordering : APR_HOOK_Last
+    Syntax        : mrubyTranslateNameLast /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+
+## mrubyMapToStorageFirst Derective
+
+    Description   : Provide a hook for the map_to_storage phase of request processing
+    Hook Function : map_to_storage
+    Hook Ordering : APR_HOOK_FIRST
+    Syntax        : mrubyMapToStorageFirst /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyMapToStorageMiddle Derective
+
+    Description   : Provide a hook for the map_to_storage phase of request processing
+    Hook Function : map_to_storage
+    Hook Ordering : APR_HOOK_MIDDLE
+    Syntax        : mrubyMapToStorageMiddle /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyMapToStorageLast Derective
+
+    Description   : Provide a hook for the map_to_storage phase of request processing
+    Hook Function : map_to_storage
+    Hook Ordering : APR_HOOK_Last
+    Syntax        : mrubyMapToStorageLast /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+
+## mrubyAccessCheckerFirst Derective
+
+    Description   : Provide a hook for the access_checker phase of request processing
+    Hook Function : access_checker
+    Hook Ordering : APR_HOOK_FIRST
+    Syntax        : mrubyAccessCheckerFirst /path/to/script.mrb
+    Type          : RUN_ALL
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyAccessCheckerMiddle Derective
+
+    Description   : Provide a hook for the access_checker phase of request processing
+    Hook Function : access_checker
+    Hook Ordering : APR_HOOK_MIDDLE
+    Syntax        : mrubyAccessCheckerMiddle /path/to/script.mrb
+    Type          : RUN_ALL
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyAccessCheckerLast Derective
+
+    Description   : Provide a hook for the access_checker phase of request processing
+    Hook Function : access_checker
+    Hook Ordering : APR_HOOK_Last
+    Syntax        : mrubyAccessCheckerLast /path/to/script.mrb
+    Type          : RUN_ALL
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+
+## mrubyCheckUserIdFirst Derective
+
+    Description   : Provide a hook for the check_user_id phase of request processing
+    Hook Function : check_user_id
+    Hook Ordering : APR_HOOK_FIRST
+    Syntax        : mrubyCheckUserIdFirst /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyCheckUserIdMiddle Derective
+
+    Description   : Provide a hook for the check_user_id phase of request processing
+    Hook Function : check_user_id
+    Hook Ordering : APR_HOOK_MIDDLE
+    Syntax        : mrubyCheckUserIdMiddle /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyCheckUserIdLast Derective
+
+    Description   : Provide a hook for the check_user_id phase of request processing
+    Hook Function : check_user_id
+    Hook Ordering : APR_HOOK_Last
+    Syntax        : mrubyCheckUserIdLast /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+
+## mrubyAuthCheckerFirst Derective
+
+    Description   : Provide a hook for the auth_checker phase of request processing
+    Hook Function : auth_checker
+    Hook Ordering : APR_HOOK_FIRST
+    Syntax        : mrubyAuthCheckerFirst /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyAuthCheckerMiddle Derective
+
+    Description   : Provide a hook for the auth_checker phase of request processing
+    Hook Function : auth_checker
+    Hook Ordering : APR_HOOK_MIDDLE
+    Syntax        : mrubyAuthCheckerMiddle /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyAuthCheckerLast Derective
+
+    Description   : Provide a hook for the auth_checker phase of request processing
+    Hook Function : auth_checker
+    Hook Ordering : APR_HOOK_Last
+    Syntax        : mrubyAuthCheckerLast /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+
+## mrubyFixupsFirst Derective
+
+    Description   : Provide a hook for the fixups phase of request processing
+    Hook Function : fixups
+    Hook Ordering : APR_HOOK_FIRST
+    Syntax        : mrubyFixupsFirst /path/to/script.mrb
+    Type          : RUN_ALL
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyFixupsMiddle Derective
+
+    Description   : Provide a hook for the fixups phase of request processing
+    Hook Function : fixups
+    Hook Ordering : APR_HOOK_MIDDLE
+    Syntax        : mrubyFixupsMiddle /path/to/script.mrb
+    Type          : RUN_ALL
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyFixupsLast Derective
+
+    Description   : Provide a hook for the fixups phase of request processing
+    Hook Function : fixups
+    Hook Ordering : APR_HOOK_Last
+    Syntax        : mrubyFixupsLast /path/to/script.mrb
+    Type          : RUN_ALL
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+
+## mrubyInsertFilterFirst Derective
+
+    Description   : Provide a hook for the insert_filter phase of request processing
+    Hook Function : insert_filter
+    Hook Ordering : APR_HOOK_FIRST
+    Syntax        : mrubyInsertFilterFirst /path/to/script.mrb
+    Type          : VOID
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyInsertFilterMiddle Derective
+
+    Description   : Provide a hook for the insert_filter phase of request processing
+    Hook Function : insert_filter
+    Hook Ordering : APR_HOOK_MIDDLE
+    Syntax        : mrubyInsertFilterMiddle /path/to/script.mrb
+    Type          : VOID
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyInsertFilterLast Derective
+
+    Description   : Provide a hook for the insert_filter phase of request processing
+    Hook Function : insert_filter
+    Hook Ordering : APR_HOOK_Last
+    Syntax        : mrubyInsertFilterLast /path/to/script.mrb
+    Type          : VOID
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+
+## mrubyHandler Derective
+
+    Description   : Provide a hook for the handler phase of request processing
+    Hook Function : handler
+    Hook Ordering : APR_HOOK_REALLY_FIRST
+    Syntax        : mrubyHandler /path/to/script.mrb
+    Type          : RUN_FIRST
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+
+## mrubyLogTransactionFirst Derective
+
+    Description   : Provide a hook for the log_transaction phase of request processing
+    Hook Function : log_transaction
+    Hook Ordering : APR_HOOK_FIRST
+    Syntax        : mrubyLogTransactionFirst /path/to/script.mrb
+    Type          : RUN_ALL
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyLogTransactionMiddle Derective
+
+    Description   : Provide a hook for the log_transaction phase of request processing
+    Hook Function : log_transaction
+    Hook Ordering : APR_HOOK_MIDDLE
+    Syntax        : mrubyLogTransactionMiddle /path/to/script.mrb
+    Type          : RUN_ALL
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
+## mrubyLogTransactionLast Derective
+
+    Description   : Provide a hook for the log_transaction phase of request processing
+    Hook Function : log_transaction
+    Hook Ordering : APR_HOOK_Last
+    Syntax        : mrubyLogTransactionLast /path/to/script.mrb
+    Type          : RUN_ALL
+    Module        : mod_mruby
+    Compatibility : 2.2 , 2.4
+
 
 #### About VOID, RUN_ALL and RUN_FIRST
 * VOID ・・・ Implement a hook that has no return code, and therefore runs all of the registered functions.
@@ -57,43 +379,3 @@ mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
 * RUN_ALL ・・・ Implement a hook that runs until one of the functions returns something other than OK or DECLINE.
 
 * RUN_FIRST ・・・  Implement a hook that runs until the first function returns something other than the value of decline.
-
-### (RUN_ALL) ap_hook_post_read_request
-
-This hook allows modules to affect the request immediately after the request has been read, and before any other phases have been processes. This allows modules to make decisions based upon the input header fields
-
-### (RUN_FIRST) ap_hook_quick_handler
-
-Run the quick handler functions for each module. The quick_handler is run before any other requests hooks are called (location_walk, directory_walk, access checking, et. al.). This hook was added to provide a quick way to serve content from a URI keyed cache.
-
-### (RUN_FIRST) ap_hook_translate_name
-
-This hook allow modules an opportunity to translate the URI into an actual filename.
-
-### (RUN_FIRST) ap_hook_map_to_storage
-
-This hook allow modules to set the per_dir_config based on their own context (such as "<Proxy>" sections) and responds to contextless requests such as TRACE that need no security or filesystem mapping.
-
-### (RUN_ALL) ap_hook_access_checker
-
-This hook is used to apply additional access control to this resource. It runs *before* a user is authenticated, so this hook is really to apply additional restrictions independent of a user. It also runs independent of 'Require' directive usage.
-
-### (RUN_FIRST) ap_hook_check_user_id
-
-This hook is used to analyze the request headers, authenticate the user, and set the user information in the request record (r->user and r->ap_auth_type). This hook is only run when Apache determines that authentication/authorization is required for this resource (as determined by the 'Require' directive). It runs after the access_checker hook, and before the auth_checker hook.
-
-### (RUN_FIRST) ap_hook_auth_checker
-
-This hook is used to check to see if the resource being requested is available for the authenticated user (r->user and r->ap_auth_type). It runs after the access_checker and check_user_id hooks. Note that it will *only* be called if Apache determines that access control has been applied to this resource (through a 'Require' directive)
-
-### (RUN_ALL) ap_hook_fixups
-
-Allows modules to perform module-specific fixing of header fields.  This is invoked just before any content-handler
-
-### (VOID) ap_hook_insert_filter
-
-This hook allows modules to insert filters for the current request
-
-### (RUN_ALL) ap_hook_log_transaction
-
-This hook allows modules to perform any module-specific logging activities over and above the normal server things.
