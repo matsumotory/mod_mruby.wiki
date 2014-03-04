@@ -3,8 +3,18 @@
 
 The Directive which be implemented by mod_mruby is as follows. 
 
-Directive                    |Hook Function               |Hook Ordering
+Directive                    |Hook Function               |Hook Ordering       
 -----------------------------|----------------------------|---------------------
+mrubyHandler                 |ap_hook_handler             |APR_HOOK_REALLY_FIRST
+mrubyHandlerFirst       |ap_hook_handler       |APR_HOOK_FIRST
+mrubyHandlerMiddle      |ap_hook_handler       |APR_HOOK_MIDDLE
+mrubyHandlerLast        |ap_hook_handler       |APR_HOOK_LAST
+mrubyPostConfigFirst    |ap_hook_post_config   |APR_HOOK_FIRST
+mrubyPostConfigMiddle   |ap_hook_post_config   |APR_HOOK_MIDDLE
+mrubyPostConfigLast     |ap_hook_post_config   |APR_HOOK_LAST
+mrubyChildInitFirst    |ap_hook_child_init   |APR_HOOK_FIRST
+mrubyChildInitMiddle   |ap_hook_child_init   |APR_HOOK_MIDDLE
+mrubyChildInitLast     |ap_hook_child_init   |APR_HOOK_LAST
 mrubyPostReadRequestFirst    |ap_hook_post_read_request   |APR_HOOK_FIRST
 mrubyPostReadRequestMiddle   |ap_hook_post_read_request   |APR_HOOK_MIDDLE
 mrubyPostReadRequestLast     |ap_hook_post_read_request   |APR_HOOK_LAST
@@ -32,10 +42,12 @@ mrubyFixupsLast              |ap_hook_fixups              |APR_HOOK_LAST
 mrubyInsertFilterFirst       |ap_hook_insert_filter       |APR_HOOK_FIRST
 mrubyInsertFilterMiddle      |ap_hook_insert_filter       |APR_HOOK_MIDDLE
 mrubyInsertFilterLast        |ap_hook_insert_filter       |APR_HOOK_LAST
-mrubyHandler                 |ap_hook_handler             |APR_HOOK_REALLY_FIRST
 mrubyLogTransactionFirst     |ap_hook_log_transaction     |APR_HOOK_FIRST
 mrubyLogTransactionMiddle    |ap_hook_log_transaction     |APR_HOOK_MIDDLE
 mrubyLogTransactionLast      |ap_hook_log_transaction     |APR_HOOK_LAST
+mrubyAuthnCheckPassword | auth phase| -
+mrubyAuthnGetRealmHash | auth phase| -
+mrubyOutputFilter | output filter phase | -
 
 ### Hook Ordering
 
