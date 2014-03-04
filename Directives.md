@@ -26,6 +26,35 @@ Hook your ruby script each pahses. See [directives](https://github.com/matsumoto
     AddHandler mruby-script .rb
 </Location>  
 ```
+#### Output filter
+```apache
+<Location /filter>
+    SetOutputFilter mruby
+    mrubyOutputFilter /path/to/filter.rb
+</Location>
+```
+#### Authenticate
+##### Basic Auth
+```apache
+<Location /basic/>
+    AuthType basic
+    AuthName "Message for clients"
+    AuthBasicProvider mruby
+    mrubyAuthnCheckPassword /path/to/authn_basic.rb
+    require valid-user
+</Location>
+```
+##### Digest Auth
+```apache
+<Location /digest/>
+    AuthType digest
+    AuthName "hobbits"
+    AuthBasicProvider mruby
+    mrubyAuthnGetRealmHash /path/to/authn_digest.rb
+    require valid-user
+</Location>
+```
+
 ## Directive
 
 The Directive which be implemented by mod_mruby is as follows. 
