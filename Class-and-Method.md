@@ -225,6 +225,28 @@ Apache::Finfo::APR_SOCK |
 Apache::Finfo::APR_UNKFILE | 
 
 ## Apache::Server
+#### Apache::Server#error_fname
+#### Apache::Server#error_fname=
+#### Apache::Server#document_root
+#### Apache::Server#loglevel
+#### Apache::Server#loglevel=
+#### Apache::Server#hostname
+#### Apache::Server#path
+#### Apache::Server#pathlen
+#### Apache::Server#admin
+#### Apache::Server#scheme
+#### Apache::Server#defn_name
+#### Apache::Server#is_virtual
+#### Apache::Server#keep_alive_max
+#### Apache::Server#keep_alive
+#### Apache::Server#limit_req_line
+#### Apache::Server#limit_req_fieldsize
+#### Apache::Server#limit_req_fields
+#### Apache::Server#timeout
+#### Apache::Server#keep_alive_timeout
+#### Apache::Server#port
+#### Apache::Server#defn_line_number
+
 ## Apache::Connection
 ## Apache::Env
 ## Apache::Filter
