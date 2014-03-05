@@ -73,10 +73,25 @@ is equal to
 Apache.rputs "hello world!¥n"
 ```
 #### Apache.return
+return [Apache status code](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-const-for-apache-status)
+```ruby
+return Apache::HTTP_SERVICE_UNAVAILABLE
+```
 #### Apache.errlogger
+logging to error_log with [log priority](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-const-for-log)
+```ruby
+Apache.errlogger Apache::APLOG_ERR, "mod_mruby error!"
+```
+error.log example
+```
+[Wed Mar 05 20:14:50.760152 2014] [:error] [pid 63231:tid 139940989998848] mod_mruby error!
+```
 #### Apache.log
+aliase ``Apache.errlogger``
 #### Apache.syslogger
+
 #### Apache.syslog
+aliase ``Apache.syslogger``
 #### Apache.module_name
 #### Apache.module_version
 #### Apache.server_version
