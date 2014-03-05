@@ -224,9 +224,31 @@ r.error_log_into "/tmp/error_log2"
 #### Apache::Request#log
 alias ``Apache::Request#error_log``
 #### Apache::Request#the_request
+```ruby
+r = Server::Request.new
+Apache.echo r.the_request # => GET /hello HTTP/1.1
+```
 #### Apache::Request#the_request=
+```ruby
+r = Server::Request.new
+
+Apache.echo r.the_request # => GET /hello HTTP/1.1
+r.the_request = r.the_request.gsub /GET/, 'POST'
+Apache.echo r.the_request # => POST /hello HTTP/1.1
+```
 #### Apache::Request#protocol
+```ruby
+r = Server::Request.new
+Apache.echo r.protocol # => HTTP/1.1
+```
 #### Apache::Request#protocol=
+```ruby
+r = Server::Request.new
+
+Apache.echo r.protocol # => HTTP/1.1
+r.protocol = r.protocol.gsub /1.1/, '1.0'
+Apache.echo r.protocol # => HTTP/1.0
+```
 #### Apache::Request#vlist_validator
 #### Apache::Request#vlist_validator=
 #### Apache::Request#user
