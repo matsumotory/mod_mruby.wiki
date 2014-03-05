@@ -45,7 +45,7 @@ Server.echo "hello world"
 ## Apache
 ### Method
 #### Apache.rputs
-create response text
+/path/to/hello.rb
 ```ruby
 r = Apache::Request.new
 
