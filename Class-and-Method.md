@@ -10,7 +10,7 @@
 - [Apache::Server Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-apacheserver-class)
 - [Apache::Connection Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-apacheconnection-class)
 - [Apache::Env Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-apacheenv-class)
-- [Apache::Filter Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-apachefilter-class-class)
+- [Apache::Filter Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-apachefilter-class)
 - [Apache::Scoreboard Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-apachescoreboard-class)
 - [Apache::AuthnProvider Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-apacheauthnprovider-class)
 - [Process Class](https://github.com/iij/mruby-process)
