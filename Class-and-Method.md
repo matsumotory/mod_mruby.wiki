@@ -50,7 +50,7 @@ create response text
 r = Apache::Request.new
 
 r.content_type = "text/plain
-Apache.rputs "hello world!¥n"
+Apache.rputs 'hello world!¥n'
 ```
 httpd.conf
 ```apache
