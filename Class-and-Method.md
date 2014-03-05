@@ -117,7 +117,7 @@ Apache.echo global_variables #=> [:$stdout, :$$, :$/, :$stdin, :$?, :$stderr, :$
 ```
 ### Const
 #### Const for log
-Const | Description
+Const | Value
 ------|------------
 Apache::APLOG_EMERG|0
 Apache::APLOG_ALERT|1
@@ -129,7 +129,7 @@ Apache::APLOG_INFO|6
 Apache::APLOG_DEBUG|7
 
 #### Const for Apache status
-Const | Description
+Const | Value
 ------|-----
 Apache::OK|0
 Apache::DECLINED | -1
@@ -179,7 +179,7 @@ Apache::HTTP_SERVICE_UNAVAILABLE | 503
 Apache::HTTP_VARIANT_ALSO_VARIES | 506
 
 #### Const for proxy type
-Const | Description
+Const | Value
 ------|-----
 Apache::PROXYREQ_NONE | 0
 Apache::PROXYREQ_PROXY | 1
