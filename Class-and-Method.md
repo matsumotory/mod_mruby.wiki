@@ -1,6 +1,6 @@
 # Class for mod_mruby
 ### Default
-- [Kernel Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-kernel)
+- [Kernel Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-kernelclass)
 - [Apache Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-apache)
 - [Apache::Request Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-apacherequest)
 - [Apache::Notes Class](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-apachenotes)
