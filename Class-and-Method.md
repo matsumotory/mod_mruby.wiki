@@ -325,7 +325,7 @@ Apache::Finfo::APR_UNKFILE |
 #### Apache::Connection#keepalives
 #### Apache::Connection#data_in_input_filters
 
-## Apache::Env Class Class
+## Apache::Env Class
 #### Apache::ENV#[]
 #### Apache::ENV#[]=
 #### Apache::ENV#all
