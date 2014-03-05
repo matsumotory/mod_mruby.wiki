@@ -119,13 +119,111 @@ Apache::PROXYREQ_PROXY |
 Apache::PROXYREQ_REVERSE | 
 Apache::PROXYREQ_RESPONSE | 
 
-
-
 ## Apache::Request
+### Method
+#### Apache::Request#run_handler
+#### Apache::Request#body
+#### Apache::Request#error_log_into
+#### Apache::Request#error_log
+#### Apache::Request#log
+#### Apache::Request#the_request
+#### Apache::Request#the_request=
+#### Apache::Request#protocol
+#### Apache::Request#protocol=
+#### Apache::Request#vlist_validator
+#### Apache::Request#vlist_validator=
+#### Apache::Request#user
+#### Apache::Request#user=
+#### Apache::Request#ap_auth_type
+#### Apache::Request#ap_auth_type=
+#### Apache::Request#unparsed_uri
+#### Apache::Request#unparsed_uri=
+#### Apache::Request#uri
+#### Apache::Request#uri=
+#### Apache::Request#filename
+#### Apache::Request#filename=
+#### Apache::Request#canonical_filename
+#### Apache::Request#canonical_filename=
+#### Apache::Request#path_info
+#### Apache::Request#path_info=
+#### Apache::Request#args
+#### Apache::Request#args=
+#### Apache::Request#hostname
+#### Apache::Request#hostname=
+#### Apache::Request#document_root
+#### Apache::Request#document_root=
+#### Apache::Request#status_line
+#### Apache::Request#status_line=
+#### Apache::Request#method
+#### Apache::Request#method=
+#### Apache::Request#range
+#### Apache::Request#range=
+#### Apache::Request#content_type
+#### Apache::Request#content_type=
+#### Apache::Request#content_length
+#### Apache::Request#content_length=
+#### Apache::Request#assbackwards
+#### Apache::Request#proxyreq
+#### Apache::Request#proxyreq=
+#### Apache::Request#header_only
+#### Apache::Request#proto_num
+#### Apache::Request#status
+#### Apache::Request#status=
+#### Apache::Request#method_number
+#### Apache::Request#chunked
+#### Apache::Request#read_body
+#### Apache::Request#read_chunked
+#### Apache::Request#used_path_info
+#### Apache::Request#eos_sent
+#### Apache::Request#no_cache
+#### Apache::Request#no_local_copy
+#### Apache::Request#notes
+#### Apache::Request#headers_in
+#### Apache::Request#headers_out
+#### Apache::Request#finfo
+
 ## Apache::Notes
+#### Apache::Notes#[]
+#### Apache::Notes#[]=
+
 ## Apache::Headers_in
+#### Apache::Headers_in#[]
+#### Apache::Headers_in#[]=
+#### Apache::Headers_in#all
+
 ## Apache::Headers_out
+#### Apache::Headers_out#[]
+#### Apache::Headers_out#[]=
+#### Apache::Headers_out#all
+
 ## Apache::Finfo
+### Method
+#### Apache::Finfo#permission
+#### Apache::Finfo#filetype
+#### Apache::Finfo#group
+#### Apache::Finfo#user
+#### Apache::Finfo#device
+#### Apache::Finfo#inode
+#### Apache::Finfo#nlink
+#### Apache::Finfo#size
+#### Apache::Finfo#csize
+#### Apache::Finfo#atime
+#### Apache::Finfo#ctime
+#### Apache::Finfo#mtime
+
+### Const
+Const|Description
+-----|------
+Apache::Finfo::APR_NOFILE | 
+Apache::Finfo::APR_REG | 
+Apache::Finfo::APR_DIR | 
+Apache::Finfo::APR_CHR | 
+Apache::Finfo::APR_BLK | 
+Apache::Finfo::APR_PIPE | 
+Apache::Finfo::APR_LNK | 
+Apache::Finfo::APR_SOCK | 
+Apache::Finfo::APR_UNKFILE | 
+
 ## Apache::Server
 ## Apache::Connection
 ## Apache::Env
