@@ -31,12 +31,47 @@
 - [Cgroup Class for Linux Cgroups](https://github.com/matsumoto-r/mruby-cgroup)
 
 ## Kernel
-### Method
 #### server_name
+get server software name.
+```ruby
+if server_name == "NGINX"
+  Server = Nginx
+elsif server_name == "Apache" 
+  Server = Apache
+end
+Server.echo "hello world"
+```
+
 ## Apache
 ### Method
 #### Apache.rputs
+create response text
+```ruby
+r = Apache::Request.new
+
+r.content_type = "text/plain
+Apache.rputs "hello world!¥n"
+```
+httpd.conf
+```apache
+<Location /hello>
+    mrubyHandlerMiddle /path/to/hello.rb
+</Location>
+```
+run curl
+```bash
+$ curl http://127.0.0.1/hello
+hello world!
+```
 #### Apache.echo
+create response text which is terminated with a newline
+```ruby
+Apache.echo "hello world!"
+```
+is equal to
+```ruby
+Apache.rputs "hello world!¥n"
+```
 #### Apache.return
 #### Apache.errlogger
 #### Apache.log
