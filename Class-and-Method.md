@@ -93,11 +93,28 @@ aliase ``Apache.errlogger``
 #### Apache.syslog
 aliase ``Apache.syslogger``
 #### Apache.module_name
+```ruby
+Apache.echo Apache.module_name # => mod_mruby
+```
 #### Apache.module_version
+```ruby
+Apache.echo Apache.module_version # => 0.9.5
+```
 #### Apache.server_version
+```ruby
+Apache.echo Apache.server_version # => Apache/2.4.6 (Unix)
+```
 #### Apache.server_build
+```ruby
+Apache.echo Apache.module_name # => Nov  7 2013 10:56:11
+```
 #### Apache.remove_global_variable
-#### Apache.count_arena
+```ruby
+$a = 1
+Apache.echo global_variables #=> [:$stdout, :$$, :$/, :$stdin, :$?, :$a, :$stderr, :$1, :$2, :$3, :$4, :$5, :$6, :$7, :$8, :$9]
+Apache.remove_global_variable :$a
+Apache.echo global_variables #=> [:$stdout, :$$, :$/, :$stdin, :$?, :$stderr, :$1, :$2, :$3, :$4, :$5, :$6, :$7, :$8, :$9]
+```
 ### Const
 #### Const for log
 Const | Description
