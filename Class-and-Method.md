@@ -31,7 +31,96 @@
 - [Cgroup Class for Linux Cgroups](https://github.com/matsumoto-r/mruby-cgroup)
 
 ## Kernel
+### Method
+#### server_name
 ## Apache
+### Method
+#### Apache.rputs
+#### Apache.echo
+#### Apache.return
+#### Apache.errlogger
+#### Apache.log
+#### Apache.syslogger
+#### Apache.syslog
+#### Apache.module_name
+#### Apache.module_version
+#### Apache.server_version
+#### Apache.server_build
+#### Apache.remove_global_variable
+#### Apache.count_arena
+### Const
+#### Const for log
+Const | Description
+------|------------
+Apache::APLOG_EMERG|
+Apache::APLOG_ALERT|
+Apache::APLOG_CRIT|
+Apache::APLOG_ERR|
+Apache::APLOG_WARNING|
+Apache::APLOG_NOTICE|
+Apache::APLOG_INFO|
+Apache::APLOG_DEBUG|
+
+#### Const for Apache status
+Const | Description
+------|-----
+Apache::OK|
+Apache::DECLINED | 
+Apache::HTTP_SERVICE_UNAVAILABLE | 
+Apache::HTTP_CONTINUE | 
+Apache::HTTP_SWITCHING_PROTOCOLS | 
+Apache::HTTP_PROCESSING | 
+Apache::HTTP_OK | 
+Apache::HTTP_CREATED | 
+Apache::HTTP_ACCEPTED | 
+Apache::HTTP_NON_AUTHORITATIVE | 
+Apache::HTTP_NO_CONTENT | 
+Apache::HTTP_RESET_CONTENT | 
+Apache::HTTP_PARTIAL_CONTENT | 
+Apache::HTTP_MULTI_STATUS | 
+Apache::HTTP_MULTIPLE_CHOICES | 
+Apache::HTTP_MOVED_PERMANENTLY | 
+Apache::HTTP_MOVED_TEMPORARILY | 
+Apache::HTTP_SEE_OTHER | 
+Apache::HTTP_NOT_MODIFIED | 
+Apache::HTTP_USE_PROXY | 
+Apache::HTTP_TEMPORARY_REDIRECT | 
+Apache::HTTP_BAD_REQUEST | 
+Apache::HTTP_UNAUTHORIZED | 
+Apache::HTTP_PAYMENT_REQUIRED | 
+Apache::HTTP_FORBIDDEN | 
+Apache::HTTP_NOT_FOUND | 
+Apache::HTTP_METHOD_NOT_ALLOWED | 
+Apache::HTTP_NOT_ACCEPTABLE | 
+Apache::HTTP_PROXY_AUTHENTICATION_REQUIRED | 
+Apache::HTTP_REQUEST_TIME_OUT | 
+Apache::HTTP_CONFLICT | 
+Apache::HTTP_GONE | 
+Apache::HTTP_LENGTH_REQUIRED | 
+Apache::HTTP_PRECONDITION_FAILED | 
+Apache::HTTP_REQUEST_ENTITY_TOO_LARGE | 
+Apache::HTTP_REQUEST_URI_TOO_LARGE | 
+Apache::HTTP_UNSUPPORTED_MEDIA_TYPE | 
+Apache::HTTP_RANGE_NOT_SATISFIABLE | 
+Apache::HTTP_EXPECTATION_FAILED | 
+Apache::HTTP_UNPROCESSABLE_ENTITY | 
+Apache::HTTP_LOCKED | 
+Apache::HTTP_NOT_EXTENDED | 
+Apache::HTTP_INTERNAL_SERVER_ERROR | 
+Apache::HTTP_NOT_IMPLEMENTED | 
+Apache::HTTP_BAD_GATEWAY | 
+Apache::HTTP_VARIANT_ALSO_VARIES | 
+
+#### Const for proxy type
+Const | Description
+------|-----
+Apache::PROXYREQ_NONE | 
+Apache::PROXYREQ_PROXY | 
+Apache::PROXYREQ_REVERSE | 
+Apache::PROXYREQ_RESPONSE | 
+
+
+
 ## Apache::Request
 ## Apache::Notes
 ## Apache::Headers_in
