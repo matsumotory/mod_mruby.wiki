@@ -30,7 +30,7 @@
 - [Capability Class for Linux Capability](https://github.com/matsumoto-r/mruby-capability)
 - [Cgroup Class for Linux Cgroups](https://github.com/matsumoto-r/mruby-cgroup)
 
-## Kernel
+## Kernel Class
 #### server_name
 get server software name.
 ```ruby
@@ -42,7 +42,7 @@ end
 Server.echo "hello world"
 ```
 
-## Apache
+## Apache Class
 ### Method
 #### Apache.rputs
 /path/to/hello.rb
@@ -186,7 +186,7 @@ Apache::PROXYREQ_PROXY | 1
 Apache::PROXYREQ_REVERSE | 2
 Apache::PROXYREQ_RESPONSE | 3
 
-## Apache::Request
+## Apache::Request Class
 ### Method
 #### Apache::Request#run_handler
 #### Apache::Request#body
@@ -249,21 +249,21 @@ Apache::PROXYREQ_RESPONSE | 3
 #### Apache::Request#headers_out
 #### Apache::Request#finfo
 
-## Apache::Notes
+## Apache::Notes Class
 #### Apache::Notes#[]
 #### Apache::Notes#[]=
 
-## Apache::Headers_in
+## Apache::Headers_in Class
 #### Apache::Headers_in#[]
 #### Apache::Headers_in#[]=
 #### Apache::Headers_in#all
 
-## Apache::Headers_out
+## Apache::Headers_out Class
 #### Apache::Headers_out#[]
 #### Apache::Headers_out#[]=
 #### Apache::Headers_out#all
 
-## Apache::Finfo
+## Apache::Finfo Class
 ### Method
 #### Apache::Finfo#permission
 #### Apache::Finfo#filetype
@@ -291,7 +291,7 @@ Apache::Finfo::APR_LNK |
 Apache::Finfo::APR_SOCK | 
 Apache::Finfo::APR_UNKFILE | 
 
-## Apache::Server
+## Apache::Server Class
 #### Apache::Server#error_fname
 #### Apache::Server#error_fname=
 #### Apache::Server#document_root
@@ -314,7 +314,7 @@ Apache::Finfo::APR_UNKFILE |
 #### Apache::Server#port
 #### Apache::Server#defn_line_number
 
-## Apache::Connection
+## Apache::Connection Class
 #### Apache::Connection#remote_ip
 #### Apache::Connection#remote_port
 #### Apache::Connection#remote_host
@@ -325,12 +325,12 @@ Apache::Finfo::APR_UNKFILE |
 #### Apache::Connection#keepalives
 #### Apache::Connection#data_in_input_filters
 
-## Apache::Env
+## Apache::Env Class Class
 #### Apache::ENV#[]
 #### Apache::ENV#[]=
 #### Apache::ENV#all
 
-## Apache::Filter
+## Apache::Filter Class
 #### Apache::Filter#puts
 #### Apache::Filter#insert_tail
 #### Apache::Filter#insert_head
@@ -342,7 +342,7 @@ Apache::Finfo::APR_UNKFILE |
 #### Apache::Filter#empty?
 #### Apache::Filter#first_bucket
 
-## Apache::Scoreboard
+## Apache::Scoreboard Class
 #### Apache::Scoreboard#status
 #### Apache::Scoreboard#counter
 #### Apache::Scoreboard#pid
@@ -358,7 +358,7 @@ Apache::Finfo::APR_UNKFILE |
 #### Apache::Scoreboard#idle_worker
 #### Apache::Scoreboard#busy_worker
 
-## Apache::AuthnProvider
+## Apache::AuthnProvider Class
 ### Method
 #### Apache::AuthnProvider#user
 #### Apache::AuthnProvider#password
