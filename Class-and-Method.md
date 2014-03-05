@@ -248,7 +248,62 @@ Apache::Finfo::APR_UNKFILE |
 #### Apache::Server#defn_line_number
 
 ## Apache::Connection
+#### Apache::Connection#remote_ip
+#### Apache::Connection#remote_port
+#### Apache::Connection#remote_host
+#### Apache::Connection#remote_logname
+#### Apache::Connection#local_ip
+#### Apache::Connection#local_port
+#### Apache::Connection#local_host
+#### Apache::Connection#keepalives
+#### Apache::Connection#data_in_input_filters
+
 ## Apache::Env
+#### Apache::ENV#[]
+#### Apache::ENV#[]=
+#### Apache::ENV#all
+
 ## Apache::Filter
+#### Apache::Filter#puts
+#### Apache::Filter#insert_tail
+#### Apache::Filter#insert_head
+#### Apache::Filter#insert_eos
+#### Apache::Filter#destroy
+#### Apache::Filter#cleanup
+#### Apache::Filter#flatten
+#### Apache::Filter#length
+#### Apache::Filter#empty?
+#### Apache::Filter#first_bucket
+
 ## Apache::Scoreboard
+#### Apache::Scoreboard#status
+#### Apache::Scoreboard#counter
+#### Apache::Scoreboard#pid
+#### Apache::Scoreboard#cpu_load
+#### Apache::Scoreboard#loadavg
+#### Apache::Scoreboard#server_limit
+#### Apache::Scoreboard#thread_limit
+#### Apache::Scoreboard#access_counter
+#### Apache::Scoreboard#total_kbyte
+#### Apache::Scoreboard#total_access
+#### Apache::Scoreboard#uptime
+#### Apache::Scoreboard#restart_time
+#### Apache::Scoreboard#idle_worker
+#### Apache::Scoreboard#busy_worker
+
 ## Apache::AuthnProvider
+### Method
+#### Apache::AuthnProvider#user
+#### Apache::AuthnProvider#password
+#### Apache::AuthnProvider#realm
+#### Apache::AuthnProvider#rethash
+#### Apache::AuthnProvider#rethash=
+
+### Const
+Const | Description
+------|-----
+Apache::AuthnProvider::AUTH_DENIED | 
+Apache::AuthnProvider::AUTH_GRANTED | 
+Apache::AuthnProvider::AUTH_USER_FOUND | 
+Apache::AuthnProvider::AUTH_USER_NOT_FOUND | 
+Apache::AuthnProvider::AUTH_GENERAL_ERROR | 
