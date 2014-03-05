@@ -189,10 +189,40 @@ Apache::PROXYREQ_RESPONSE | 3
 ## Apache::Request Class
 ### Method
 #### Apache::Request#run_handler
+create response. For example, fork and run script.
+```ruby
+pid = Process.fork {
+  r = Apache::Request.new
+  r.run_handler
+  Apache.errlogger Apache::APLOG_NOTICE, "exec for #{r.filename}."
+}
+
+Process.waitpid pid
+```
 #### Apache::Request#body
-#### Apache::Request#error_log_into
 #### Apache::Request#error_log
+```ruby
+r = Apache::Request.new
+
+r.error_log Apache::APLOG_NOTICE, "r.error_log"
+```
+error_log
+```
+[Wed Mar 05 22:26:27.083434 2014] [:notice] [pid 63254:tid 139940889286400] [client 127.0.0.1:46519] r.error_log
+```
+#### Apache::Request#error_log_into
+```ruby
+r = Apache::Request.new
+
+r.error_log Apache::APLOG_NOTICE, "r.error_log"
+r.error_log_into "/tmp/error_log2"
+```
+/tmp/error_log2
+```
+[Wed Mar 05 22:32:39.733478 2014] [:notice] [pid 63254:tid 139940872500992] [client 127.0.0.1:46521] r.error_log
+```
 #### Apache::Request#log
+alias ``Apache::Request#error_log``
 #### Apache::Request#the_request
 #### Apache::Request#the_request=
 #### Apache::Request#protocol
