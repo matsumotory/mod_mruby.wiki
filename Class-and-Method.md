@@ -49,8 +49,8 @@ create response text
 ```ruby
 r = Apache::Request.new
 
-r.content_type = "text/plain
-Apache.rputs 'hello world!¥n'
+r.content_type = "text/plain"
+Apache.rputs "hello world!¥n"
 ```
 httpd.conf
 ```apache
