@@ -779,7 +779,6 @@ Length of path.
 #### Apache::Server#admin
 The admin's contact information.
 
-#### Apache::Server#scheme
 #### Apache::Server#defn_name
 The name of the server.
 
