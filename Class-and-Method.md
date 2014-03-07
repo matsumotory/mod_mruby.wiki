@@ -954,15 +954,102 @@ HTTP_USER_AGENT: curl/7.29.0
 
 
 ## Apache::Filter Class
+##### example 1
+httpd.con
+```apache
+SetOutputFilter mruby
+mrubyOutputFilter /tmp/filter.rb
+```
+filter script
+```ruby
+f = Apache::Filter.new
+
+# get resonse data
+data = f.flatten
+
+# cleanup original response data
+f.cleanup
+
+# insert response data in tail into output
+f.insert_tail "new response data #{data * 3}"
+
+# set eos
+f.insert_eos
+```
+index.html
+```html
+hello response data
+```
+curl
+```bash
+$ curl http://127.0.0.1/index.html
+new response data hello response data
+hello response data
+hello response data
+```
+##### example 2
+```ruby
+#
+# httpd.conf
+#
+# SetOutputFilter mruby
+# mrubyOutputFilter /usr/local/apache/htdocs/filter.rb
+#
+f = Apache::Filter.new
+
+# read all body data
+data = f.flatten
+
+# cleanup old brigade
+f.cleanup
+
+# create new data
+# create string
+f.puts "foofoo-puts"
+
+# modify body data
+f.insert_tail data.upcase
+
+# insert string to tail
+f.insert_tail "hogehoge-tail"
+
+# insert string to head
+f.insert_head "fugafuga-head"
+
+# insert End of String
+f.insert_eos
+
+# $ curl http://127.0.0.1/index.html
+# fugafuga-headfoofoo-puts<HTML><BODY><H1>IT WORKS!</H1></BODY></HTML>
+# hogehoge-tail
+```
+
 #### Apache::Filter#puts
+Puts text into output filter.
 #### Apache::Filter#insert_tail
+Insert text in tail into output filter.
+
 #### Apache::Filter#insert_head
+Insert text in head into output filter.
+
 #### Apache::Filter#insert_eos
+Insert end of string in tail into output filter.
+
 #### Apache::Filter#destroy
+Destrop current brigade.
+
 #### Apache::Filter#cleanup
+Cleanup current brigade.
+
 #### Apache::Filter#flatten
+Get current brigade.
+
 #### Apache::Filter#length
+Get brigade length.
+
 #### Apache::Filter#empty?
+Check where brigade is empty or not.
+
 #### Apache::Filter#first_bucket
 
 ## Apache::Scoreboard Class
