@@ -628,31 +628,108 @@ end
 
 ## Apache::Finfo Class
 ### Method
+Hook script
+```ruby
+# 
+# mrubyFixupsMiddle /path/to/finfo.rb
+#
+
+r = Apache::Request.new
+finfo = Apache::Finfo.new
+
+Apache.echo "---- finfo ----"
+Apache.echo "Request filename: #{r.filename}"
+Apache.echo "permission: #{finfo.permission}"
+Apache.echo "filetype: #{finfo.filetype}"
+Apache.echo "group: #{finfo.group}"
+Apache.echo "user: #{finfo.user}"
+Apache.echo "device: #{finfo.device}"
+Apache.echo "inode: #{finfo.inode}"
+Apache.echo "nlink: #{finfo.nlink}"
+Apache.echo "size: #{finfo.size}"
+Apache.echo "csize: #{finfo.csize}"
+Apache.echo "atime: #{Time.at(finfo.atime/1000000)}"
+Apache.echo "ctime: #{Time.at(finfo.ctime/1000000)}"
+Apache.echo "mtime: #{Time.at(finfo.mtime/1000000)}"
+Apache.echo "---- Request File Respnse ----"
+```
+/path/to/index.html
+```html
+<html><body><h1>It works!</h1></body></html>
+```
+stat information
+```bash
+$ stat /path/to/index.html
+  File: `/path/to/index.html'
+  Size: 45              Blocks: 8          IO Block: 4096   通常ファイル
+Device: fd01h/64769d    Inode: 817292      Links: 1
+Access: (0644/-rw-r--r--)  Uid: (  500/ UNKNOWN)   Gid: (  500/ UNKNOWN)
+Access: 2014-03-07 21:18:04.165875204 +0900
+Modify: 2007-06-12 03:53:14.000000000 +0900
+Change: 2014-03-07 21:18:02.527905828 +0900
+ Birth: -
+```
+Response
+```bash
+$ curl http://127.0.0.1/index.html
+---- finfo ----
+Request filename: /path/to/index.html
+permission: 1604
+filetype: 1
+group: 500
+user: 500
+device: 64769
+inode: 817292
+nlink: 1
+size: 45.0
+csize: 4096.0
+atime: Fri Mar 07 21:18:04 2014
+ctime: Fri Mar 07 21:18:02 2014
+mtime: Tue Jun 12 03:53:14 2007
+---- Request File Respnse ----
+<html><body><h1>It works!</h1></body></html>
+```
+
 #### Apache::Finfo#permission
+The access permissions of the file.  Mimics Unix access rights.
 #### Apache::Finfo#filetype
+The type of file. One of ``Apache::APR_REG``, ``Apache::APR_DIR``, ``Apache::APR_CHR``, ``Apache::APR_BLK``, ``Apache::APR_PIPE``, ``Apache::APR_LNK`` or ``Apache::APR_SOCK``.  If the type is undetermined, the value is ``Apache::APR_NOFILE``. If the type cannot be determined, the value is ``Apache::APR_UNKFILE``.
+See Finfo constants.
+
 #### Apache::Finfo#group
+The user id that owns the file.
 #### Apache::Finfo#user
+The group id that owns the file.
 #### Apache::Finfo#device
+The id of the device the file is on.
 #### Apache::Finfo#inode
+The inode of the file.
 #### Apache::Finfo#nlink
+The number of hard links to the file.
 #### Apache::Finfo#size
+The size of the file.
+
 #### Apache::Finfo#csize
+The storage size consumed by the file.
 #### Apache::Finfo#atime
+The time the file was last accessed. micro seconds.
 #### Apache::Finfo#ctime
+The time the file was created, or the inode was last changed. micro seconds.
 #### Apache::Finfo#mtime
+The time the file was last modified. micro seconds.
 
 ### Const
-Const|Description
------|------
-Apache::Finfo::APR_NOFILE | 
-Apache::Finfo::APR_REG | 
-Apache::Finfo::APR_DIR | 
-Apache::Finfo::APR_CHR | 
-Apache::Finfo::APR_BLK | 
-Apache::Finfo::APR_PIPE | 
-Apache::Finfo::APR_LNK | 
-Apache::Finfo::APR_SOCK | 
-Apache::Finfo::APR_UNKFILE | 
+Const|Value|Description
+-----|------|-----
+Apache::Finfo::APR_NOFILE | 0 | no file type determined
+Apache::Finfo::APR_REG | 1 | a regular file
+Apache::Finfo::APR_DIR | 2 | a directory
+Apache::Finfo::APR_CHR | 3 | a character device
+Apache::Finfo::APR_BLK | 4 | a block device
+Apache::Finfo::APR_PIPE | 5 | a FIFO / pipe
+Apache::Finfo::APR_LNK | 6 | a symbolic link
+Apache::Finfo::APR_SOCK | 7 | a [unix domain] socket
+Apache::Finfo::APR_UNKFILE | 127 | a file of some other unknown type
 
 ## Apache::Server Class
 #### Apache::Server#error_fname
