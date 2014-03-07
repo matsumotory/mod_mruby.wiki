@@ -837,7 +837,7 @@ s = Apache::Server.new
 Apache.echo s.keep_alive_timeout # => 5000000
 ```
 
-#### Apache::Server#redirect_port
+#### Apache::Server#redirect_server_port
 for redirects, etc.
 
 #### Apache::Server#redirect_server_scheme
@@ -848,14 +848,66 @@ The line of the config file that the server was defined on.
 
 ## Apache::Connection Class
 #### Apache::Connection#remote_ip
+Client's IP address; this is the end-point of the next hop, for the IP of the request creator.
+```ruby
+c = Apache::Connection.new
+
+# curl http://127.0.0.1/hello?a=1
+Apache.echo c.remote_ip # => 127.0.0.1
+```
+
 #### Apache::Connection#remote_port
+Client's Port number.
+```ruby
+c = Apache::Connection.new
+
+# curl http://127.0.0.1/hello?a=1
+Apache.echo c.remote_port # => 46626
+```
 #### Apache::Connection#remote_host
+Client's DNS name, if known.  NULL if DNS hasn't been checked, if it has and no address was found.
+
 #### Apache::Connection#remote_logname
+Only ever set if doing rfc1413 lookups.
+
 #### Apache::Connection#local_ip
+Server's IP address.
+```ruby
+c = Apache::Connection.new
+
+# curl http://127.0.0.1/hello?a=1
+Apache.echo c.local_ip # => 127.0.0.1
+```
+
 #### Apache::Connection#local_port
+Server's Port number.
+```ruby
+c = Apache::Connection.new
+
+# curl http://127.0.0.1/hello?a=1
+Apache.echo c.local_port # => 80
+```
+
 #### Apache::Connection#local_host
+Used for ap_get_server_name when UseCanonicalName is set to DNS (ignores setting of HostnameLookups).
+
 #### Apache::Connection#keepalives
+How many times have we used it?
+```ruby
+c = Apache::Connection.new
+
+# curl http://127.0.0.1/hello?a=1
+Apache.echo c.keepalives # => 0
+```
+
 #### Apache::Connection#data_in_input_filters
+Is there data pending in the input filters?
+```ruby
+c = Apache::Connection.new
+
+# curl http://127.0.0.1/hello?a=1
+Apache.echo c.data_in_input_filters # => 0
+```
 
 ## Apache::Env Class
 #### Apache::ENV#[]
