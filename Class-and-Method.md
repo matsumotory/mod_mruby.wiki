@@ -250,17 +250,59 @@ r.protocol = r.protocol.gsub /1.1/, '1.0'
 Apache.echo r.protocol # => HTTP/1.0
 ```
 #### Apache::Request#vlist_validator
+variant list validator (if negotiated)
+
 #### Apache::Request#vlist_validator=
+update variant list validator (if negotiated)
+
 #### Apache::Request#user
+If an authentication check was made, this gets set to the user name.
+
 #### Apache::Request#user=
+If an authentication check was made, this gets set to the user name.
+
 #### Apache::Request#ap_auth_type
+If an authentication check was made, this gets set to the auth type.
+
 #### Apache::Request#ap_auth_type=
+If an authentication check was made, this gets set to the auth type.
+
 #### Apache::Request#unparsed_uri
+```ruby
+r = Apache::Request.new
+
+# curl -v http://127.0.0.1/hello?a=1
+Apache.echo r.unparsed_uri # => /hello?a=1
+```
+
 #### Apache::Request#unparsed_uri=
+set string to ``r->unparsed_uri``
+
 #### Apache::Request#uri
+```ruby
+r = Apache::Request.new
+
+# curl -v http://127.0.0.1/hello?a=1
+Apache.echo r.uri # => /hello
+```
 #### Apache::Request#uri=
+set string to ``r->uri``
 #### Apache::Request#filename
+```ruby
+r = Apache::Request.new
+
+# curl -v http://127.0.0.1/
+r.filename # => /index.html
+```
 #### Apache::Request#filename=
+```ruby
+r = Apache::Request.new
+
+if /^.*¥.php$/ =~ r.filename
+  r.filename = "/path/to/redirect.php"
+end
+```
+
 #### Apache::Request#canonical_filename
 #### Apache::Request#canonical_filename=
 #### Apache::Request#path_info
