@@ -382,8 +382,8 @@ Get the content length for this request. The "real" content length.
 Set the content length for this request.
 #### Apache::Request#assbackwards
 #### Apache::Request#proxyreq
-A proxy request (calculated during mrubyPostReadRequest/mrubyTranslateName)
-possible values Apache::PROXYREQ_NONE, Apache::PROXYREQ_PROXY, Apache::PROXYREQ_REVERSE, Apache::PROXYREQ_RESPONSE
+A proxy request (calculated during ``mrubyPostReadRequest`` / ``mrubyTranslateName``)
+possible values ``Apache::PROXYREQ_NONE``, ``Apache::PROXYREQ_PROXY``, ``Apache::PROXYREQ_REVERSE``, ``Apache::PROXYREQ_RESPONSE``
 #### Apache::Request#proxyreq=
 ```ruby
 # <Location /proxy>
