@@ -733,26 +733,118 @@ Apache::Finfo::APR_UNKFILE | 127 | a file of some other unknown type
 
 ## Apache::Server Class
 #### Apache::Server#error_fname
+The name of the error log.
+```ruby
+s = Apache::Server.new
+
+Apache.echo s.error_fname # => logs/error_log
+```
+
 #### Apache::Server#error_fname=
+Set sting into ``s->error_fname``.
+
 #### Apache::Server#document_root
+Get document_root.
+```ruby
+s = Apache::Server.new
+
+Apache.echo s.document_root # => /path/to/htdocs
+```
+
 #### Apache::Server#loglevel
+The log level configuration.
+```ruby
+s = Apache::Server.new
+
+Apache.echo s.loglevel # => 7
+```
+
 #### Apache::Server#loglevel=
+Set into the log level configuration.
+
 #### Apache::Server#hostname
+The server hostname.
+```ruby
+s = Apache::Server.new
+
+Apache.echo s.hostname # => localhost.localdomain
+```
+
 #### Apache::Server#path
+Pathname for ServerPath.
+
 #### Apache::Server#pathlen
+Length of path.
+
 #### Apache::Server#admin
+The admin's contact information.
+
 #### Apache::Server#scheme
 #### Apache::Server#defn_name
+The name of the server.
+
 #### Apache::Server#is_virtual
+true if this is the virtual server.
+
 #### Apache::Server#keep_alive_max
+Maximum requests per connection.
+```ruby
+s = Apache::Server.new
+
+Apache.echo s.keep_alive_max # => 100
+```
+
 #### Apache::Server#keep_alive
+Use persistent connections.
+
 #### Apache::Server#limit_req_line
+limit on size of the HTTP request line.
+```ruby
+s = Apache::Server.new
+
+Apache.echo s.limit_req_line # => 8190
+```
+
 #### Apache::Server#limit_req_fieldsize
+limit on size of any request header field.
+```ruby
+s = Apache::Server.new
+
+Apache.echo s.limit_req_fieldsize # => 8190
+```
+
 #### Apache::Server#limit_req_fields
+limit on number of request header fields.
+```ruby
+s = Apache::Server.new
+
+Apache.echo s.limit_req_fields # => 100
+```
+
 #### Apache::Server#timeout
+Timeout, as an apr interval, before we give up.
+```ruby
+s = Apache::Server.new
+
+Apache.echo s.timeout # => 60000000
+```
+
 #### Apache::Server#keep_alive_timeout
-#### Apache::Server#port
+The apr interval we will wait for another request.
+```ruby
+s = Apache::Server.new
+
+Apache.echo s.keep_alive_timeout # => 5000000
+```
+
+#### Apache::Server#redirect_port
+for redirects, etc.
+
+#### Apache::Server#redirect_server_scheme
+The server request scheme for redirect responses.
+
 #### Apache::Server#defn_line_number
+The line of the config file that the server was defined on.
 
 ## Apache::Connection Class
 #### Apache::Connection#remote_ip
