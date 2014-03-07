@@ -328,39 +328,197 @@ Apache.echo r.args # => a=1
 #### Apache::Request#args=
 set string into ``r->args`` in request_rec
 #### Apache::Request#hostname
+Host, as set by full URI or Host: 
+```ruby
+r = Apache::Request.new
+
+# curl -v http://127.0.0.1/hello?a=1
+Apache.echo r.hostname # => 127.0.0.1
+```
 #### Apache::Request#hostname=
+set string into ``r->hostname`` in request_rec
 #### Apache::Request#document_root
+```ruby
+r = Apache::Request.new
+Apache.echo r.document_root # => /path/to/htdocs
+```
 #### Apache::Request#document_root=
+```
+Server = Apache
+r = Server::Request.new
+
+Server.echo "documento_root: #{r.document_root}" # => /path/to/htdocs
+r.document_root = "/tmp"
+Server.echo "documento_root: #{r.document_root}" # => /tmp
+```
 #### Apache::Request#status_line
+Status line, if set by script.
 #### Apache::Request#status_line=
+set string into ``r->status_line`` in request_rec
 #### Apache::Request#method
+```ruby
+r = Apache::Request.new
+
+# curl -v http://127.0.0.1/hello?a=1
+Apache.echo r.method # => GET
+```
 #### Apache::Request#method=
+set string into ``r->method`` in request_rec
 #### Apache::Request#range
+The Range: header.
 #### Apache::Request#range=
+set string into ``r->range`` in request_rec
 #### Apache::Request#content_type
+The content-type for the current request.
 #### Apache::Request#content_type=
+content_type MUST be lowercased strings.
+They may be pointers to static strings; they should not be modified in place.
+```ruby
+r.content_type = "text/plain"
+```
 #### Apache::Request#content_length
+Get the content length for this request. The "real" content length.
 #### Apache::Request#content_length=
+Set the content length for this request.
 #### Apache::Request#assbackwards
 #### Apache::Request#proxyreq
+A proxy request (calculated during mrubyPostReadRequest/mrubyTranslateName)
+possible values Apache::PROXYREQ_NONE, Apache::PROXYREQ_PROXY, Apache::PROXYREQ_REVERSE, Apache::PROXYREQ_RESPONSE
 #### Apache::Request#proxyreq=
-#### Apache::Request#header_only
-#### Apache::Request#proto_num
-#### Apache::Request#status
-#### Apache::Request#status=
-#### Apache::Request#method_number
-#### Apache::Request#chunked
-#### Apache::Request#read_body
-#### Apache::Request#read_chunked
-#### Apache::Request#used_path_info
-#### Apache::Request#eos_sent
-#### Apache::Request#no_cache
-#### Apache::Request#no_local_copy
-#### Apache::Request#notes
-#### Apache::Request#headers_in
-#### Apache::Request#headers_out
-#### Apache::Request#finfo
+```ruby
+# <Location /proxy>
+#     mrubyTranslateNameMiddle /path/to/proxy.rb
+# </Location>
+backends = [
+    "http://192.168.0.101:8888/",
+    "http://192.168.0.102:8888/",
+    "http://192.168.0.103:8888/",
+    "http://192.168.0.104:8888/",
+]
 
+r = Apache::Request.new
+
+r.handler  = "proxy-server"
+r.proxyreq = Apache::PROXYREQ_REVERSE
+r.filename = "proxy:" + backends[rand(backends.length)] + r.uri
+```
+#### Apache::Request#header_only
+HEAD request, as opposed to GET.
+```ruby
+r = Apache::Request.new
+r.headers_out["X-HEAD-CHECK"] = r.header_only.to_s
+```
+```bash
+$ curl -v http://127.0.0.1/hello?a=1
+< HTTP/1.1 200 OK
+< Date: Fri, 07 Mar 2014 11:33:46 GMT
+< Server: Apache/2.4.6 (Unix)
+< X-HEAD-CHECK: 0
+```
+```bash
+$ curl -I -v http://127.0.0.1/hello?a=1
+< HTTP/1.1 200 OK
+< Date: Fri, 07 Mar 2014 11:35:09 GMT
+< Server: Apache/2.4.6 (Unix)
+< X-HEAD-CHECK: 1
+```
+#### Apache::Request#proto_num
+Protocol version number of protocol; 1.1 = 1001.
+#### Apache::Request#status
+```ruby
+r = Apache::Request.new
+Apache.echo r.status # => 200
+```
+#### Apache::Request#status=
+Set fixnum into ``r->status`` in request_rec
+#### Apache::Request#method_number
+M_GET, M_POST, etc.
+#### Apache::Request#chunked
+sending chunked transfer-coding.
+```ruby
+r = Apache::Request.new
+Apache.echo r.chunked # => 0
+```
+#### Apache::Request#read_body
+Method for reading the request body (eg. REQUEST_CHUNKED_ERROR, REQUEST_NO_BODY, REQUEST_CHUNKED_DECHUNK, etc...) 
+#### Apache::Request#read_chunked
+reading chunked transfer-coding.
+```ruby
+r = Apache::Request.new
+Apache.echo r.read_chunked # => 0
+```
+#### Apache::Request#used_path_info
+Flag for the handler to accept or reject ``path_info`` on the current request. All modules should respect the ``AP_REQ_ACCEPT_PATH_INFO`` and ``AP_REQ_REJECT_PATH_INFO`` values, while ``AP_REQ_DEFAULT_PATH_INFO`` indicates they may follow existing conventions.  This is set to the user's preference upon ``HOOK_VERY_FIRST`` of the fixups.
+
+#### Apache::Request#eos_sent
+A flag to determine if the eos bucket has been sent yet.
+```ruby
+r = Apache::Request.new
+Apache.echo r.eos_sent # => 0
+```
+#### Apache::Request#no_cache
+This response can not be cached.
+```ruby
+r = Apache::Request.new
+Apache.echo r.no_cache # => 0
+```
+#### Apache::Request#no_local_copy
+There is no local copy of this response.
+```ruby
+r = Apache::Request.new
+Apache.echo r.no_local_copy # => 0
+```
+#### Apache::Request#notes
+This method return Apache::Note Class instance.
+See Apache::Notes Class.
+```ruby
+r = Apache::Request.new
+
+r.notes["test"] = "ok" 
+Apache.echo r.notes["test"] # => ok
+```
+#### Apache::Request#headers_in
+This method return Apache::Headers_in Class instance.
+See Apache::Headers_in Class.
+```ruby
+r = Apache::Request.new
+
+# curl -v http://127.0.0.1/hello?a=1
+r.headers_in.all.keys.each do |k|  
+  Apache.echo "#{k}: #{r.headers_in[k]}"
+end
+
+# => Host: 127.0.0.1
+# => User-Agent: curl/7.29.0
+# => Accept: */*
+```
+#### Apache::Request#headers_out
+This method return Apache::Headers_out Class instance.
+See Apache::Headers_out Class.
+```ruby
+r = Apache::Request.new
+
+# curl -v http://127.0.0.1/hello?a=1
+r.headers_out["X-HEAD-CHECK"] = r.header_only.to_s
+r.headers_out["X-SEND-CHENKED-CHECK"] = r.chunked.to_s
+r.headers_out["X-READ-CHENKED-CHECK"] = r.read_chunked.to_s
+
+r.headers_out.all.keys.each do |k|
+  Apache.echo "#{k}: #{r.headers_out[k]}"
+end
+
+# => X-SEND-CHENKED-CHECK: 0
+# => X-HEAD-CHECK: 0
+# => X-READ-CHENKED-CHECK: 0
+
+```
+#### Apache::Request#finfo
+This method return Apache::Finfo Class instance.
+See Apache::Finfo Class.
+```ruby
+r = Apache::Request.new
+Apache.echo r.finfo.inode
+```
 ## Apache::Notes Class
 #### Apache::Notes#[]
 #### Apache::Notes#[]=
