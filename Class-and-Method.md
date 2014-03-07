@@ -767,8 +767,48 @@ Apache::Finfo::APR_UNKFILE | 127 | a file of some other unknown type
 
 ## Apache::Env Class
 #### Apache::ENV#[]
+Get env in Apache httpd.
 #### Apache::ENV#[]=
+Set env in Apache httpd.
 #### Apache::ENV#all
+Get all env as hash value.
+```ruby
+e = Apache::Env.new
+
+# curl http://localhost/hello?a=1
+Apache.echo "--- env ----"
+e.all.keys.each do |key|
+  Apache.echo "#{key}: #{e[key]}"
+end
+```
+Response
+```
+SERVER_ADDR: ::1
+GATEWAY_INTERFACE: CGI/1.1
+CONTEXT_DOCUMENT_ROOT: /path/to/htdocs
+CONTEXT_PREFIX:
+HTTP_ACCEPT: */*
+SERVER_SIGNATURE:
+SCRIPT_FILENAME: /path/to/htdocs/hello
+PATH: /usr/lib64/ccache:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+REMOTE_ADDR: ::1
+HTTP_HOST: localhost
+REQUEST_SCHEME: http
+SCRIPT_NAME: /hello
+QUERY_STRING: a=1
+SERVER_PROTOCOL: HTTP/1.0
+REQUEST_URI: /hello?a=1
+REMOTE_PORT: 48006
+SERVER_SOFTWARE: Apache/2.4.6 (Unix)
+SERVER_NAME: localhost
+SERVER_ADMIN: you@example.com
+LD_LIBRARY_PATH: /path/to/lib
+SERVER_PORT: 80
+REQUEST_METHOD: GET
+DOCUMENT_ROOT: /path/to/htdocs
+HTTP_USER_AGENT: curl/7.29.0
+```
+
 
 ## Apache::Filter Class
 #### Apache::Filter#puts
