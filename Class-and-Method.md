@@ -276,7 +276,7 @@ Apache.echo r.unparsed_uri # => /hello?a=1
 ```
 
 #### Apache::Request#unparsed_uri=
-set string to ``r->unparsed_uri``
+set string to ``r->unparsed_uri`` in request_rec
 
 #### Apache::Request#uri
 ```ruby
@@ -286,13 +286,13 @@ r = Apache::Request.new
 Apache.echo r.uri # => /hello
 ```
 #### Apache::Request#uri=
-set string to ``r->uri``
+set string to ``r->uri`` in request_rec
 #### Apache::Request#filename
 ```ruby
 r = Apache::Request.new
 
 # curl -v http://127.0.0.1/
-r.filename # => /index.html
+r.filename # => /path/to/index.html
 ```
 #### Apache::Request#filename=
 ```ruby
@@ -304,11 +304,29 @@ end
 ```
 
 #### Apache::Request#canonical_filename
+The true filename, we canonicalize r.filename if these don't match.
+```ruby
+r = Apache::Request.new
+
+# curl -v http://127.0.0.1/
+r.canonical_filename # => /path/to/index.html
+```
 #### Apache::Request#canonical_filename=
+set string into ``r->canonical_filenam`` in request_rec
 #### Apache::Request#path_info
+The PATH_INFO extracted from this request.
 #### Apache::Request#path_info=
+set string into ``r->path_info`` in request_rec
 #### Apache::Request#args
+The QUERY_ARGS extracted from this request.
+```ruby
+r = Apache::Request.new
+
+# curl -v http://127.0.0.1/hello?a=1
+Apache.echo r.args # => a=1
+```
 #### Apache::Request#args=
+set string into ``r->args`` in request_rec
 #### Apache::Request#hostname
 #### Apache::Request#hostname=
 #### Apache::Request#document_root
