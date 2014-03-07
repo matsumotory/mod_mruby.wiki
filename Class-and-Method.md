@@ -1105,9 +1105,6 @@ end
 ```ruby
 # Digest Authentication Sample
 #
-# Note:
-#   This sample requires iij/mruby to use Digest::MD5
-#
 # Apache configuration
 #
 # <Location /digest/>
