@@ -521,17 +521,110 @@ Apache.echo r.finfo.inode
 ```
 ## Apache::Notes Class
 #### Apache::Notes#[]
+Notes on *this* connection: send note from one module to another. must remain valid for all requests on this conn.
 #### Apache::Notes#[]=
+```ruby
+note = Apache::Notes.new
+note["This_is"] = "OK"
+```
+And, other Ruby script
+```ruby
+note = Apache::Notes.new
 
+if note["This_is"] == "OK"
+  # any implementaton...
+end
+```
 ## Apache::Headers_in Class
 #### Apache::Headers_in#[]
+```ruby
+hin = Apache::Headers_in.new
+
+# curl -v http://127.0.0.1/hello?a=1
+hin.all.keys.each do |k|  
+  Apache.echo "#{k}: #{hin[k]}"
+end
+
+# => Host: 127.0.0.1
+# => User-Agent: curl/7.29.0
+# => Accept: */*
+```
+
 #### Apache::Headers_in#[]=
+```ruby
+hin = Apache::Headers_in.new
+
+hin["X-INTERNAL-PROXY"] = "ON"
+```
 #### Apache::Headers_in#all
+```ruby
+hin = Apache::Headers_in.new
+
+# curl -v http://127.0.0.1/hello?a=1
+hin.all.keys.each do |k|  
+  Apache.echo "#{k}: #{hin[k]}"
+end
+
+# => Host: 127.0.0.1
+# => User-Agent: curl/7.29.0
+# => Accept: */*
+```
 
 ## Apache::Headers_out Class
 #### Apache::Headers_out#[]
+```ruby
+hout = Apache::Headers_out.new
+
+# curl -v http://127.0.0.1/hello?a=1
+hout["X-HEAD-CHECK"] = r.header_only.to_s
+hout["X-SEND-CHENKED-CHECK"] = r.chunked.to_s
+hout["X-READ-CHENKED-CHECK"] = r.read_chunked.to_s
+
+hout.all.keys.each do |k|
+  Apache.echo "#{k}: #{hout[k]}"
+end
+
+# => X-SEND-CHENKED-CHECK: 0
+# => X-HEAD-CHECK: 0
+# => X-READ-CHENKED-CHECK: 0
+
+```
 #### Apache::Headers_out#[]=
+```ruby
+hout = Apache::Headers_out.new
+
+# curl -v http://127.0.0.1/hello?a=1
+hout["X-HEAD-CHECK"] = r.header_only.to_s
+hout["X-SEND-CHENKED-CHECK"] = r.chunked.to_s
+hout["X-READ-CHENKED-CHECK"] = r.read_chunked.to_s
+
+hout.all.keys.each do |k|
+  Apache.echo "#{k}: #{hout[k]}"
+end
+
+# => X-SEND-CHENKED-CHECK: 0
+# => X-HEAD-CHECK: 0
+# => X-READ-CHENKED-CHECK: 0
+
+```
 #### Apache::Headers_out#all
+```ruby
+hout = Apache::Headers_out.new
+
+# curl -v http://127.0.0.1/hello?a=1
+hout["X-HEAD-CHECK"] = r.header_only.to_s
+hout["X-SEND-CHENKED-CHECK"] = r.chunked.to_s
+hout["X-READ-CHENKED-CHECK"] = r.read_chunked.to_s
+
+hout.all.keys.each do |k|
+  Apache.echo "#{k}: #{hout[k]}"
+end
+
+# => X-SEND-CHENKED-CHECK: 0
+# => X-HEAD-CHECK: 0
+# => X-READ-CHENKED-CHECK: 0
+
+```
 
 ## Apache::Finfo Class
 ### Method
