@@ -52,9 +52,13 @@ __code__
     b = a + 1
 
 ```
-##### Access markdown file
-Access to http://example.com/md.rb 
+##### Access markdown file  
+http://example.com/test.md image
+
+***
 ![response](https://dl.dropboxusercontent.com/s/fkzsuv94tr541zg/md_test.png)
+***
+
 ## Markdown Web Page
 ##### Activate mruby-discount when build mod_mruby
 ```ruby
