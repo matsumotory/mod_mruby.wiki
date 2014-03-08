@@ -1,5 +1,7 @@
 # Use Case
 
+- [Hello World]()
+- [Reverse Proxy Selectively Measuring Busy Worker Rate]()
 - [Output Filter Convering Markdown to HTML](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-output-filter-convering-markdown-to-html)
 - [Markdown Web Page](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-markdown-web-page)
 
@@ -21,7 +23,40 @@ Apache.echo "Hello World"
 $ curl http://127.0.0.1/hello
 Hello World
 ```
-## Reverse Proxy
+## Reverse Proxy Selectively Measuring Busy Worker Rate
+#### httpd.conf
+<Location /proxy>
+    mrubyTranslateNameMiddle /path/to/proxy.rb
+</Location>
+#### proxy.rb
+```ruby
+# Or get backend url from Redis
+backends = [
+    "http://192.168.0.101:8888/",
+    "http://192.168.0.102:8888/",
+    "http://192.168.0.103:8888/",
+    "http://192.168.0.104:8888/",
+]
+ 
+sb = Apache::Scoreboard.new
+busyrate = sb.busy_worker / (sb.process_limit * sb.worker_limit)
+
+if busyrate * 100 > 50
+    proxy_rate = backends.length - 2
+else if busyrate * 100 > 70
+    proxy_rate = backends.length - 1
+else if busyrate * 100 > 90
+    proxy_rate = backends.length
+else
+    proxy_rate = backends.length - 3
+end
+ 
+r = Apache::Request.new
+ 
+r.handler  = "proxy-server"
+r.proxyreq = Apache::PROXYREQ_REVERSE
+r.filename = "proxy:" + backends[rand(proxy_late)] + r.uri
+```
 ## Basic Auth
 ## Output Filter Convering Markdown to HTML
 ``.md`` markdown file convert to html using output filter
