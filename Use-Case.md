@@ -25,9 +25,11 @@ Hello World
 ```
 ## Reverse Proxy Selectively Measuring Busy Worker Rate
 #### httpd.conf
+```apache
 <Location /proxy>
     mrubyTranslateNameMiddle /path/to/proxy.rb
 </Location>
+```
 #### proxy.rb
 ```ruby
 # Or get backend url from Redis
