@@ -57,7 +57,7 @@ $ curl http://127.0.0.1/test.md
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta http-equiv="Content-Style-Type" content="text/css" />
-<title>md filter</title>
+<title>markdown</title>
 <link rel="stylesheet" href="https://gist.github.com/andyferra/2554919/raw/2e66cabdafe1c9a7f354aa2ebf5bc38265e638e5/github.css" type="text/css" />
 </head>
 <body>
