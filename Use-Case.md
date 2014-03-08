@@ -2,6 +2,7 @@
 
 - [Hello World](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-hello-world)
 - [Reverse Proxy Selectively Measuring Busy Worker Rate](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-reverse-proxy-selectively-measuring-busy-worker-rate)
+- [Basic Auth with Redis]()
 - [Output Filter Convering Markdown to HTML](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-output-filter-convering-markdown-to-html)
 - [Markdown Web Page](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-markdown-web-page)
 
@@ -59,7 +60,30 @@ r.handler  = "proxy-server"
 r.proxyreq = Apache::PROXYREQ_REVERSE
 r.filename = "proxy:" + backends[rand(proxy_late)] + r.uri
 ```
-## Basic Auth
+## Basic Auth with Redis
+#### httpd.conf
+```apache
+<Location /basic/>
+  AuthType basic
+  AuthName "Message for clients"
+  AuthBasicProvider mruby
+  mrubyAuthnCheckPassword /path/to/authn_basic.rb
+  require valid-user
+</Location>
+```
+#### authn_basic.rb
+```ruby
+host    = "127.0.0.1"
+port    = 6379
+anp     = Apache::AuthnProvider.new
+redis   = Redis.new host, port
+
+if redis.get(anp.user) == anp.password
+  Apache.return Apache::AuthnProvider::AUTH_GRANTED
+else
+  Apache.return Apache::AuthnProvider::AUTH_DENIED
+end
+```
 ## Output Filter Convering Markdown to HTML
 ``.md`` markdown file convert to html using output filter
 #### Activate mruby-discount when build mod_mruby
