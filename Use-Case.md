@@ -13,7 +13,7 @@
 <FilesMatch "^.*\.md$">
     AddType text/html .md
     SetOutputFilter mruby
-    mrubyOutputFilter /usr/local/apache/htdocs/filter.rb
+    mrubyOutputFilter /path/to/filter.rb
 </FilesMatch>
 ```
 ##### /path/to/filter.rb
