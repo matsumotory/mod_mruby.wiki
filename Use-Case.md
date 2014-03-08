@@ -4,16 +4,33 @@
 - [Markdown Web Page](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-markdown-web-page)
 
 ## Hello World
+#### /path/to/hello.rb
+```ruby
+Apache.echo "Hello World"
+```
+
+#### httpd.conf
+```apache
+<Location /hello>
+    mrubyHandlerMiddle /path/to/hello.rb;
+</Location>
+```
+
+#### Access
+```bash
+$ curl http://127.0.0.1/hello
+Hello World
+```
 ## Reverse Proxy
 ## Basic Auth
 ## Output Filter Convering Markdown to HTML
 ``.md`` markdown file convert to html using output filter
-##### Activate mruby-discount when build mod_mruby
+#### Activate mruby-discount when build mod_mruby
 ```ruby
   # use markdown on mod_mruby
   conf.gem :git => 'git://github.com/matsumoto-r/mruby-discount.git'
 ```
-##### httpd.conf
+#### httpd.conf
 ```apache
 <FilesMatch "^.*\.md$">
     AddType text/html .md
@@ -21,7 +38,7 @@
     mrubyOutputFilter /path/to/filter.rb
 </FilesMatch>
 ```
-##### /path/to/filter.rb
+#### /path/to/filter.rb
 ```ruby
 f = Apache::Filter.new
 
@@ -41,7 +58,7 @@ html = md.md2html md_data
 f.insert_tail html
 f.insert_eos
 ```
-##### test.md
+#### test.md
 ```markdown
 # Section
 ## aaa
@@ -57,7 +74,7 @@ __code__
     b = a + 1
 
 ```
-##### Access markdown file  
+#### Access markdown file  
 http://example.com/test.md image
 
 ***
@@ -65,18 +82,18 @@ http://example.com/test.md image
 ***
 
 ## Markdown Web Page
-##### Activate mruby-discount when build mod_mruby
+#### Activate mruby-discount when build mod_mruby
 ```ruby
   # use markdown on mod_mruby
   conf.gem :git => 'git://github.com/matsumoto-r/mruby-discount.git'
 ```
-##### httpd.conf
+#### httpd.conf
 ```apache
 <Location /mruby>
   AddHandler mruby-script .rb
 </Location>
 ```
-##### md.rb
+#### md.rb
 ```ruby
 r = Apache::Request.new
 r.content_type = "text/html"
@@ -112,6 +129,6 @@ html << md.footer
 # create reponse
 Apache.echo html
 ```
-##### Response (images)
+#### Response (images)
 Access to http://example.com/md.rb 
 ![response](https://dl.dropboxusercontent.com/s/fkzsuv94tr541zg/md_test.png)
