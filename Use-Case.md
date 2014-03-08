@@ -8,6 +8,11 @@
 ## Basic Auth
 ## Output Filter Convering Markdown to HTML
 ``.md`` markdown file convert to html using output filter
+##### Activate mruby-discount when build mod_mruby
+```ruby
+  # use markdown on mod_mruby
+  conf.gem :git => 'git://github.com/matsumoto-r/mruby-discount.git'
+```
 ##### httpd.conf
 ```apache
 <FilesMatch "^.*\.md$">
