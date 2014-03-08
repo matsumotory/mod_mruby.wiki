@@ -1,5 +1,6 @@
 # Use Case
 
+- [Output Filter](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-output-filter)
 - [Markdown Web Page](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-markdown-web-page)
 
 ## Hello World
