@@ -6,6 +6,85 @@
 ## Reverse Proxy
 ## Basic Auth
 ## Output Filter
+``.md`` markdown file convert to html using output filter
+##### httpd.conf
+```apache
+<FilesMatch "^.*\.md$">
+    SetOutputFilter mruby
+    mrubyOutputFilter /path/to/filter.rb
+</FilesMatch>
+```
+##### /path/to/filter.rb
+```ruby
+f = Apache::Filter.new
+
+# Get response data
+data = f.flatten
+f.cleanup
+
+title = "md filter test"
+css = "https://gist.github.com/andyferra/2554919/raw/2e66cabdafe1c9a7f354aa2ebf5bc38265e638e5/github.css"
+md = Discount.new css, title
+
+# Convert markdown to html
+html = md.header
+html << data.to_html
+html << md.footer
+
+# Set response data
+f.insert_tail html
+f.insert_eos
+```
+##### test.md
+```markdown
+# Section
+## aaa
+
+- hoge
+- foo
+
+## bbb
+
+__code__
+
+    a = 1
+    b = a + 1
+
+```
+##### curl
+```html
+$ curl http://127.0.0.1/test.md
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<title>md filter</title>
+<link rel="stylesheet" href="https://gist.github.com/andyferra/2554919/raw/2e66cabdafe1c9a7f354aa2ebf5bc38265e638e5/github.css" type="text/css" />
+</head>
+<body>
+<a name="Section"></a>
+<h1>Section</h1>
+
+<a name="aaa"></a>
+<h2>aaa</h2>
+
+<ul>
+<li>hoge</li>
+<li>foo</li>
+</ul>
+
+
+<a name="bbb"></a>
+<h2>bbb</h2>
+
+<p><strong>code</strong></p>
+
+<pre><code>a = 1
+b = a + 1
+</code></pre>
+</body>
+</html>
+```
 ## Markdown Web Page
 ##### Activate mruby-discount when build mod_mruby
 ```ruby
