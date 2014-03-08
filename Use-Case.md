@@ -3,3 +3,53 @@
 ## Reverse Proxy
 ## Basic Auth
 ## Output Filter
+## Markdown Web Page
+##### Activate mruby-discount when build mod_mruby
+```ruby
+  # use markdown on mod_mruby
+  conf.gem :git => 'git://github.com/matsumoto-r/mruby-discount.git'
+```
+##### httpd.conf
+```apache
+<Location /mruby>
+  AddHandler mruby-script .rb
+</Location>
+```
+##### md.rb
+```ruby
+r = Apache::Request.new
+r.content_type = "text/html"
+
+# setup markdown engine
+title = "md test"
+css = "https://gist.github.com/andyferra/2554919/raw/2e66cabdafe1c9a7f354aa2ebf5bc38265e638e5/github.css"
+md = Discount.new css, title
+
+# create markdown data
+body = <<DATA
+
+# Section
+## aaa
+
+- hoge
+- foo
+
+## bbb
+
+__code__
+
+    a = 1
+    b = a + 1
+
+DATA
+
+# create html
+html = md.header
+html << body.to_html
+html << md.footer
+
+# create reponse
+Apache.echo html
+```
+##### Response (images)
+![response](https://dl.dropboxusercontent.com/s/fkzsuv94tr541zg/md_test.png)
