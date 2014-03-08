@@ -11,8 +11,9 @@
 ##### httpd.conf
 ```apache
 <FilesMatch "^.*\.md$">
+    AddType text/html .md
     SetOutputFilter mruby
-    mrubyOutputFilter /path/to/filter.rb
+    mrubyOutputFilter /usr/local/apache/htdocs/filter.rb
 </FilesMatch>
 ```
 ##### /path/to/filter.rb
