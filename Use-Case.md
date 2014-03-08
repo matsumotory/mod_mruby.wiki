@@ -24,6 +24,7 @@ f = Apache::Filter.new
 md_data = f.flatten
 f.cleanup
 
+# Setup markdown convert engine
 css = "https://gist.github.com/andyferra/2554919/raw/2e66cabdafe1c9a7f354aa2ebf5bc38265e638e5/github.css"
 title = "markdown"
 md = Discount.new css, title
