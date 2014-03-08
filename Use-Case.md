@@ -23,14 +23,12 @@ f = Apache::Filter.new
 data = f.flatten
 f.cleanup
 
-title = "md filter test"
 css = "https://gist.github.com/andyferra/2554919/raw/2e66cabdafe1c9a7f354aa2ebf5bc38265e638e5/github.css"
+title = "markdown"
 md = Discount.new css, title
 
-# Convert markdown to html
-html = md.header
-html << data.to_html
-html << md.footer
+# Convert markdown document to html
+html = md.md2html md_data
 
 # Set response data
 f.insert_tail html
