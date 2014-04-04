@@ -200,7 +200,7 @@ pid = Process.fork {
 Process.waitpid pid
 ```
 #### Apache::Request#body
-request body data with POST method. refs: http://linuxshugendo.wordpress.com/2014/04/04/mod_mruby-%E3%81%A7%E3%82%A4%E3%83%B3%E3%83%97%E3%83%83%E3%83%88%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%BC%EF%BC%81/
+request body data with POST method. [refs](http://linuxshugendo.wordpress.com/2014/04/04/mod_mruby-%E3%81%A7%E3%82%A4%E3%83%B3%E3%83%97%E3%83%83%E3%83%88%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%BC%EF%BC%81/)
 ```ruby
 # Log headers and a body of POST requests.
 # You have to install mod_mruby first.
