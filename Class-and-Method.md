@@ -200,6 +200,45 @@ pid = Process.fork {
 Process.waitpid pid
 ```
 #### Apache::Request#body
+request body data with POST method
+```ruby
+# Log headers and a body of POST requests.
+# You have to install mod_mruby first.
+#
+# Add a following line to httpd.conf:
+#   mrubyInsertFilterFirst /var/www/request_dumper.rb
+ 
+LOG_FILE = "/tmp/request.txt"
+MAX_LEN = 1024
+IN_ONE_LINE = false
+
+def format_time(time)
+  sprintf("%04d-%02d-%02d %02d:%02d:%02d",
+          time.year, time.month, time.day,
+          time.hour, time.min, time.sec
+         )
+end
+ 
+r = Apache::Request.new
+ 
+if r.method_number == Apache::M_POST
+  File.open(LOG_FILE, "a") do |fh|
+    body = r.body.to_s[0...MAX_LEN]
+    if r.headers_in["Content-Type"].to_s[0,9] == "multipart"
+      body = body.inspect
+    end
+    headers_str = r.headers_in.all.map{|k, v| "#{k}: #{v}"}.join("\n")
+    record = ["[#{format_time(Time.now)}]",
+      "#{r.the_request}\n#{headers_str}", "#{body}"]
+    if IN_ONE_LINE
+      record[1] = record[1].inspect
+      fh.write(record.join(' ') + "\n")
+    else
+      fh.write('='*80 + "\n" + record.join("\n\n") + "\n")
+    end
+  end
+end
+```
 #### Apache::Request#error_log
 ```ruby
 r = Apache::Request.new
