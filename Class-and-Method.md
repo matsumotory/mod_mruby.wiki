@@ -200,7 +200,7 @@ pid = Process.fork {
 Process.waitpid pid
 ```
 #### Apache::Request#body
-request body data with POST method
+request body data with POST method. refs: http://linuxshugendo.wordpress.com/2014/04/04/mod_mruby-%E3%81%A7%E3%82%A4%E3%83%B3%E3%83%97%E3%83%83%E3%83%88%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%BC%EF%BC%81/
 ```ruby
 # Log headers and a body of POST requests.
 # You have to install mod_mruby first.
@@ -239,6 +239,26 @@ if r.method_number == Apache::M_POST
   end
 end
 ```
+logging example
+```
+================================================================================
+[2014-04-04 15:18:33]
+ 
+POST /post HTTP/1.1
+Host: 192.168.3.32
+Accept-Language: ja,en-us;q=0.7,en;q=0.3
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:28.0) Gecko/20100101 Firefox/28.0
+Connection: keep-alive
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 68
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+Referer: http://192.168.3.32/post
+Accept-Encoding: gzip, deflate
+ 
+text=%E3%83%86%E3%82%B9%E3%83%88%E3%81%A7%E3%81%99%E3%82%88%EF%BC%81
+================================================================================
+```
+
 #### Apache::Request#error_log
 ```ruby
 r = Apache::Request.new
