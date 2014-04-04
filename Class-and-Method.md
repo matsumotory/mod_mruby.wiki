@@ -461,6 +461,7 @@ r.handler  = "proxy-server"
 r.proxyreq = Apache::PROXYREQ_REVERSE
 r.filename = "proxy:" + backends[rand(backends.length)] + r.uri
 ```
+[Constants for proxyreq] (https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#const-for-proxy-type)
 #### Apache::Request#header_only
 HEAD request, as opposed to GET.
 ```ruby
