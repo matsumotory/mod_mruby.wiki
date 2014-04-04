@@ -491,7 +491,45 @@ Apache.echo r.status # => 200
 #### Apache::Request#status=
 Set fixnum into ``r->status`` in request_rec
 #### Apache::Request#method_number
-M_GET, M_POST, etc.
+Get method number like M_GET, M_POST and so on.
+```ruby
+r = Apache::Request.new
+
+if r.method_number == Apache::M_POST
+  # processing...
+end
+```
+##### Const for Apache method_number
+Const | Value | Description
+------|-----|-----
+Apache::M_GET|0|RFC 2616: HTTP
+Apache::M_PUT|1|
+Apache::M_POST|2|
+Apache::M_DELETE|3|
+Apache::M_CONNECT|4|
+Apache::M_OPTIONS|5|
+Apache::M_TRACE|6|RFC 2616: HTTP 
+Apache::M_PATCH|7|
+Apache::M_PROPFIND|8|RFC 2518: WebDAV 
+Apache::M_PROPPATCH|9|
+Apache::M_MKCOL|10|
+Apache::M_COPY|11|
+Apache::M_MOVE|12|
+Apache::M_LOCK|13|
+Apache::M_UNLOCK|14|RFC 2518: WebDAV
+Apache::M_VERSION_CONTROL|15|RFC 3253: WebDAV Versioning
+Apache::M_CHECKOUT|16|
+Apache::M_UNCHECKOUT|17|
+Apache::M_CHECKIN|18|
+Apache::M_UPDATE|19|
+Apache::M_LABEL|20|
+Apache::M_REPORT|21|
+Apache::M_MKWORKSPACE|22|
+Apache::M_MKACTIVITY|23|
+Apache::M_BASELINE_CONTROL|24|
+Apache::M_MERGE|25|
+Apache::M_INVALID|26|no valid method
+
 #### Apache::Request#chunked
 sending chunked transfer-coding.
 ```ruby
