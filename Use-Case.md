@@ -6,6 +6,8 @@
 - [Output Filter Convering Markdown to HTML](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-output-filter-convering-markdown-to-html)
 - [Markdown Web Page](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-markdown-web-page)
 - [Input filter for POST method(in Japanese)](http://linuxshugendo.wordpress.com/2014/04/04/mod_mruby-%E3%81%A7%E3%82%A4%E3%83%B3%E3%83%97%E3%83%83%E3%83%88%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%BC%EF%BC%81/)
+- [Insert footer string using output filter(in Japanese)](http://linuxshugendo.wordpress.com/2014/04/05/mod_mruby-%e3%81%a7%e5%ba%83%e5%91%8a%e3%82%92%e6%8c%bf%e5%85%a5%e3%81%97%e3%82%88%e3%81%86/)
+- [Count downloaded file like mod_security(in Japanese)](http://linuxshugendo.wordpress.com/2014/04/05/mod_mruby-%e3%81%a7%e3%83%95%e3%82%a1%e3%82%a4%e3%83%ab%e3%83%80%e3%82%a6%e3%83%b3%e3%83%ad%e3%83%bc%e3%83%89%e6%95%b0%e3%82%92%e8%a8%98%e9%8c%b2%e3%81%99%e3%82%8b/)
 
 ## Hello World
 #### /path/to/hello.rb
