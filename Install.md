@@ -51,6 +51,7 @@ or cache enabled
     ```
 
 * test.rb copy
+
         cp -p test/test.rb $(APACHE_DOCMENT_ROOT)/.
 
 ### 4. Apache Restart
