@@ -6,6 +6,24 @@
 ### 1. Download
     git clone git://github.com/matsumoto-r/mod_mruby.git
 
+- if you want __more features__, you can get [mrbgems](https://github.com/mruby/mruby/wiki/Related-Projects) and write to [build_config.rb](https://github.com/matsumoto-r/mod_mruby/blob/master/build_config.rb)
+- for example, use mruby-io and implement [file base access check like .htaccess](https://gist.github.com/matsumoto-r/7150832).
+- default mrbgems
+  - gembox: mruby/mruby default mrbgems, mruby-randoma, mruby-env, mruby-print...
+  - mruby-process: Process ::fork, ::kill, ::pid, ::ppid, ::waitpid...
+  - mruby-pack: pack, unpack...
+  - mruby-digest: MD5, RMD160, SHA1, SHA256, SHA384, SHA512 and HMAC Digests
+  - mruby-json: JSON::parse, JSON::stringify
+  - mruby-redis: Redis#set, get, [], []=...
+  - mruby-vedis: Vedis#set, get, [], []=...
+  - mruby-memcached: Memcached#set, get, [], []=...
+  - mruby-sleep: sleep, usleep...
+  - mruby-userdata: https://github.com/matsumoto-r/mruby-userdata
+  - mruby-onig-regexp: regexp engine
+  - mruby-io: https://github.com/iij/mruby-io
+- __We should implement ngx_mruby/mod_mruby extensions as mrbgems, as possible.__
+- __We recommend the contribute to mruby by implementing mrbgems.__
+
 ### 2. Auto Build
     cd mod_mruby
     sh build.sh
@@ -15,7 +33,7 @@
 
     ```apache
     LoadModule mruby_module modules/mod_mruby.so
-    AddHandler mruby-script .rb  
+    AddHandler mruby-script .rb
     ```
 or hook from a handler phase
     ```apache
@@ -31,9 +49,8 @@ or cache enabled
         mrubyHandlerMiddle /path/to/test.rb cache
     </Location>
     ```
-        
-* test.rb copy   
 
+* test.rb copy
         cp -p test/test.rb $(APACHE_DOCMENT_ROOT)/.
 
 ### 4. Apache Restart
