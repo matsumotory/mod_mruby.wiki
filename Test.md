@@ -2,7 +2,7 @@ mod_mruby test use mruby test.
 mod_mruby test is very earlier and experimental version. Welcome pull-request!
 
 ## Testing
-##### install ``mod_mruby.so`` and create ``httpd.conf`` for test, then test. need ``sudo``.
+##### ``test.sh`` create ``httpd.conf`` for test, then run test. That need ``sudo``.
 ```
 sh test.sh
 ```
