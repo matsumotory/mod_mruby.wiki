@@ -10,7 +10,7 @@ mod_mruby test is very earlier and experimental version. Welcome pull-request!
     mrubyHandlerMiddle __MOD_MRUBY_TEST_DIR__/htdocs/echo.rb
 </Location>
 ```
-##### Add hook script into ``test/htdocs/`` if need to the script in location config
+##### Add hook script into ``test/htdocs/`` if you need to the script for location config
 ```ruby
 # test/htdocs/echo.rb
 Apache.echo "echo"
