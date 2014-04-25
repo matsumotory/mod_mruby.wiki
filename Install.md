@@ -1,6 +1,7 @@
 ## Quick Install using Docker
 
-- [Build mod_mruby using Docker (in Japanese)](http://inokara.hateblo.jp/entry/2014/02/28/235428)
+- [Install mod_mruby using Docker (in Japanese)](http://inokara.hateblo.jp/entry/2014/02/28/235428)
+- [Install mod_mruby using Test-Kitchen into Vagrant (in Japanese)](http://qiita.com/sawanoboly/items/70dc750858e426566a41)
 
 ## Install
 ### 1. Download
