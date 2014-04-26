@@ -89,6 +89,10 @@ error.log example
 #### Apache.log
 aliase ``Apache.errlogger``
 #### Apache.syslogger
+logging to syslog with [log priority](https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#wiki-const-for-syslog)
+```ruby
+Apache.syslogger Apache::LOG_ERR, "error occured!"
+```
 
 #### Apache.syslog
 aliase ``Apache.syslogger``
@@ -127,6 +131,18 @@ Apache::APLOG_WARNING|4
 Apache::APLOG_NOTICE|5
 Apache::APLOG_INFO|6
 Apache::APLOG_DEBUG|7
+
+#### Const for syslog
+Const | Value
+------|------------
+Apache::LOG_EMERG|depend on OS
+Apache::LOG_ALERT|depend on OS
+Apache::LOG_CRIT|depend on OS
+Apache::LOG_ERR|depend on OS
+Apache::LOG_WARNING|depend on OS
+Apache::LOG_NOTICE|depend on OS
+Apache::LOG_INFO|depend on OS
+Apache::LOG_DEBUG|depend on OS
 
 #### Const for Apache status
 Const | Value
