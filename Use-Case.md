@@ -88,7 +88,7 @@ else
   Apache.return Apache::AuthnProvider::AUTH_DENIED
 end
 ```
-## Diget Auth
+## Digest Auth
 #### httpd.conf
 ```apache
 <Location /digest/>
