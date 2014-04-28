@@ -3,6 +3,7 @@
 - [Hello World](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-hello-world)
 - [Reverse Proxy Selectively Measuring Busy Worker Rate](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-reverse-proxy-selectively-measuring-busy-worker-rate)
 - [Basic Auth with Redis](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-basic-auth-with-redis)
+- [Digest Auth](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-digest-auth)
 - [Output Filter Convering Markdown to HTML](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-output-filter-convering-markdown-to-html)
 - [Markdown Web Page](https://github.com/matsumoto-r/mod_mruby/wiki/Use-Case#wiki-markdown-web-page)
 - [Input filter for POST method(in Japanese)](http://linuxshugendo.wordpress.com/2014/04/04/mod_mruby-%E3%81%A7%E3%82%A4%E3%83%B3%E3%83%97%E3%83%83%E3%83%88%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%BC%EF%BC%81/)
@@ -85,6 +86,51 @@ if redis.get(anp.user) == anp.password
   Apache.return Apache::AuthnProvider::AUTH_GRANTED
 else
   Apache.return Apache::AuthnProvider::AUTH_DENIED
+end
+```
+## Diget Auth
+#### httpd.conf
+```apache
+<Location /digest/>
+  AuthType digest
+  AuthName "hobbits"
+  AuthBasicProvider mruby
+  mrubyAuthnGetRealmHash /path/to/authn_digest.rb
+  require valid-user
+</Location>
+```
+#### /path/to/authn_digest.rb
+```ruby
+realm_user_list = {
+  "hobbits" => {
+    "bilbo" => "foo",
+    "frodo" => "bar",
+    "samwise" => "baz",
+  },
+  "humans" => {
+    "aragorn" => "qux",
+  },
+  "elves" => {
+    "legolas" => "quux",
+  },
+  "dwarves" => {
+    "gimli" => "corge",
+  },
+}
+
+anp = Apache::AuthnProvider.new
+
+user_list = realm_user_list[anp.realm]
+if user_list.nil?
+  Apache.return Apache::AuthnProvider::AUTH_USER_NOT_FOUND
+else
+  password = user_list[anp.user]
+  if password.nil?
+    Apache.return Apache::AuthnProvider::AUTH_USER_NOT_FOUND
+  else
+    anp.rethash = Digest::MD5.hexdigest([anp.user, anp.realm, password].join(":"))
+    Apache.return Apache::AuthnProvider::AUTH_USER_FOUND
+  end
 end
 ```
 ## Output Filter Convering Markdown to HTML
