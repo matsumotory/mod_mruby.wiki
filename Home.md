@@ -1,6 +1,6 @@
 # Welcome to mod_mruby Pages  [![Build Status](https://travis-ci.org/matsumoto-r/mod_mruby.png?branch=master)](https://travis-ci.org/matsumoto-r/mod_mruby)
 
-[![ngx_mruby mod_mruby performance](http://blog.matsumoto-r.jp/wp-content/uploads/2013/12/performance_20131226.png)](http://blog.matsumoto-r.jp/?p=3974)
+[![ngx_mruby mod_mruby performance](https://github.com/matsumoto-r/mod_mruby/raw/master/images/performance_20140301.png)](http://blog.matsumoto-r.jp/?p=3974)
 
 ※ [hello world simple benchmark, see details of blog entry.](http://blog.matsumoto-r.jp/?p=3974)
 
