@@ -24,7 +24,7 @@ end
 ```
 ## Testing
 ##### Edit httpd, apr, apr-util and configure option in ``httpd_version``
-```
+```bash
 HTTPD_VERSION=httpd-2.4.9                                                        
 APR=apr-1.5.1                                                                    
 APR_UTIL=apr-util-1.5.3                                                          
