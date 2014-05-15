@@ -1167,6 +1167,7 @@ Check where brigade is empty or not.
 #### Apache::Filter#first_bucket
 
 ## Apache::Scoreboard Class
+Get score board data in Apache httpd
 #### Apache::Scoreboard#status
 #### Apache::Scoreboard#counter
 #### Apache::Scoreboard#pid
@@ -1181,7 +1182,64 @@ Check where brigade is empty or not.
 #### Apache::Scoreboard#restart_time
 #### Apache::Scoreboard#idle_worker
 #### Apache::Scoreboard#busy_worker
-
+#### Example
+```ruby
+def scoreboard                                                                   
+  Apache.echo "## Scoreboard Class Test"                                         
+  wc = Apache::Scoreboard.new()                                                  
+  Apache.echo "- child pid = #{wc.pid.to_s}"                                     
+  Apache.echo "- thread limit    = #{wc.thread_limit.to_s}"                      
+  Apache.echo "- server limit    = #{wc.server_limit.to_s}"                      
+  Apache.echo "__Cannot get below values of scoreboard because of ExtendedStatus Off__" if wc.restart_time == 0
+  Apache.echo "- cpu load        = #{wc.cpu_load.to_s}"                          
+  Apache.echo "- load avereage   = #{wc.loadavg.to_s}"                           
+  Apache.echo "- total kbyte     = #{wc.total_kbyte.to_s}"                       
+  Apache.echo "- total access    = #{wc.total_access.to_s}"                      
+  Apache.echo "- restart time    = #{wc.restart_time.to_s}"                      
+  Apache.echo "- idle worker     = #{wc.idle_worker.to_s}"                       
+  Apache.echo "- busy worker     = #{wc.busy_worker.to_s}"                       
+  Apache.echo "- uptime          = #{wc.uptime.to_s}"                            
+  Apache.echo "- access counter  = #{wc.access_counter(wc.pid).to_s}"            
+  Apache.echo "- scoreboard status hash size = #{wc.status.size.to_s}"           
+  wc.status.each_key do |key|                                                    
+      Apache.echo "- scoreboard key = #{key} val = #{wc.status[key]}"            
+  end                                                                            
+  Apache.echo "- scoreboard counter hash size = #{wc.counter.size.to_s}"         
+  wc.counter.each_key do |key|                                                   
+      Apache.echo "- scoreboard key = #{key} val = #{wc.counter[key].to_s}"      
+  end                                                                            
+end                                                                              
+```
+result
+```
+## Scoreboard Class Test
+- child pid = 13311
+- thread limit    = 64
+- server limit    = 16
+- cpu load        = 1.40271445606399e+14
+- load avereage   = [0.0, 0.00999999977648, 0.05000000074505]
+- total kbyte     = 10.0
+- total access    = 3.0
+- restart time    = 1.40013226824621e+15
+- idle worker     = 74
+- busy worker     = 1
+- uptime          = 1.0
+- access counter  = 0
+- scoreboard status hash size = 1
+- scoreboard key = ::1 val = SERVER_GRACEFUL
+- scoreboard counter hash size = 11
+- scoreboard key = SERVER_READY val = 74
+- scoreboard key = SERVER_STARTING val = 0
+- scoreboard key = SERVER_BUSY_READ val = 0
+- scoreboard key = SERVER_BUSY_WRITE val = 1
+- scoreboard key = SERVER_BUSY_KEEPALIVE val = 0
+- scoreboard key = SERVER_BUSY_LOG val = 0
+- scoreboard key = SERVER_BUSY_DNS val = 0
+- scoreboard key = SERVER_CLOSING val = 0
+- scoreboard key = SERVER_DEAD val = 949
+- scoreboard key = SERVER_GRACEFUL val = 0
+- scoreboard key = SERVER_IDLE_KILL val = 0
+```
 ## Apache::AuthnProvider Class
 #### Basic Authentication Sample
 ```ruby
