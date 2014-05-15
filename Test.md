@@ -30,7 +30,7 @@ APR=apr-1.5.1
 APR_UTIL=apr-util-1.5.3                                                          
 HTTPD_CONFIG_OPT=
 ```
-##### ``test.sh`` create ``httpd.conf`` for test, then run test. That need ``sudo``.
+##### ``test.sh`` create ``httpd.conf`` for test, then run test. That need ``sudo`` maybe.
 ```bash
 sh test.sh
 ```
