@@ -30,7 +30,8 @@
 ### 2. Auto Build
     cd mod_mruby
     sh build.sh
-
+##### Or set apxs or apachectl path
+    APXS_PATH_ENV='--with-apxs=/usr/local/apache/bin/apxs' APACHECTL_PATH_ENV='--with-apachectl=/usr/local/apache/bin/apachectl' sh build.sh
 ### 3. Test Settings
 * Add to httpd.conf
 
