@@ -1,5 +1,26 @@
 ## Quick Install using Docker
-
+### Use docker images example
+```
+docker pull matsumotory/mod-mruby
+docker pull matsumotory/ngx-mruby
+docker run -d --name name1 matsumotory/mod-mruby
+docker run -d --name name2 matsumotory/mod-mruby
+docker run -d --name name3 matsumotory/mod-mruby
+docker run -d -p 80:80 --link name1:proxy1 --link name2:proxy2 --link name3:proxy3 matsumotory/ngx-mruby
+curl http://127.0.0.1:10080/mruby-proxy
+```
+### User docker build
+```
+git clone git@github.com:matsumoto-r/mod_mruby.git
+cd mod_mruby
+# Edit apache config and Ruby script
+vi docker/conf/mruby.conf
+vi docker/hook/$(your_script).rb
+docker build -t local/mod-mruby .
+docker run -d -p 80:80 local/mod-mruby
+curl http://127.0.0.1/mruby-hello
+```
+### Others
 - [Install mod_mruby using Docker (in Japanese)](http://inokara.hateblo.jp/entry/2014/02/28/235428)
 - [Install mod_mruby using Test-Kitchen into Vagrant (in Japanese)](http://qiita.com/sawanoboly/items/70dc750858e426566a41)
 
