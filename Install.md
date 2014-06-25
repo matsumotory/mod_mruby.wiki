@@ -9,7 +9,7 @@ docker run -d --name name3 matsumotory/mod-mruby
 docker run -d -p 80:80 --link name1:proxy1 --link name2:proxy2 --link name3:proxy3 matsumotory/ngx-mruby
 curl http://127.0.0.1:10080/mruby-proxy
 ```
-### User docker build
+### Use docker build
 ```
 git clone git@github.com:matsumoto-r/mod_mruby.git
 cd mod_mruby
