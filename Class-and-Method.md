@@ -1168,6 +1168,25 @@ Check where brigade is empty or not.
 
 #### Apache::Filter#first_bucket
 
+#### Apache::FIlter#uid
+Get uid of opened content file from fd.
+
+#### Apache::FIlter#gid
+Get gid of opened content file from fd.
+
+#### Apache::Filter#error_create
+Create error response from status code
+
+```ruby
+uid = 1000
+
+f = Apache::Filter.new
+
+if f.uid != uid
+  f.error_create Apache::HTTP_SERVICE_UNAVAILABLE
+end
+```
+
 ## Apache::Scoreboard Class
 Get score board data in Apache httpd
 #### Apache::Scoreboard#status
