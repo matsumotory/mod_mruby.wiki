@@ -1182,6 +1182,7 @@ uid = 1000
 
 f = Apache::Filter.new
 
+# get uid of opened file
 if f.uid != uid
   f.error_create Apache::HTTP_SERVICE_UNAVAILABLE
 end
