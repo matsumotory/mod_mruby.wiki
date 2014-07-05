@@ -23,6 +23,7 @@ Hook your ruby script each phrases. See [directives](https://github.com/matsumot
 ### Exceptional
 #### Add handler
 ```apache
+mrubyHandlerEnable On
 <Location /mruby-program>
     AddHandler mruby-script .rb
 </Location>  
