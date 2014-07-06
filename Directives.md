@@ -22,6 +22,7 @@ Hook your ruby script each phrases. See [directives](https://github.com/matsumot
 ```
 ### Exceptional
 #### Add handler
+``mrubyHandlerEnable`` is ``Off`` by defualt for .htaccess in Web Hosting Services.
 ```apache
 mrubyHandlerEnable On
 <Location /mruby-program>
