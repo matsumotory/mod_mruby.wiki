@@ -65,7 +65,7 @@ or cache enabled
 curl http://127.0.0.1/mruby-test
 ```
 
-### Test for new built httpd
+### Build new httpd and Test for contributing to mod_mruby
 [Please see test page](https://github.com/matsumoto-r/mod_mruby/wiki/Test)
 
 ### Manual Build      
