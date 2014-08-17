@@ -40,11 +40,13 @@ curl http://127.0.0.1/mruby-hello
 
 ### 3. Auto Build
     sh build.sh
-##### Or set apxs or apachectl path
-    APXS_PATH_ENV='--with-apxs=/usr/local/apache/bin/apxs' APACHECTL_PATH_ENV='--with-apachectl=/usr/local/apache/bin/apachectl' sh build.sh
+##### Or set ``apxs`` or ``apachectl`` path
+    APXS_PATH_ENV='--with-apxs=/usr/local/apache/bin/apxs' ¥
+    APACHECTL_PATH_ENV='--with-apachectl=/usr/local/apache/bin/apachectl' ¥
+    sh build.sh
 
 ### 4. Test Settings
-* Add to httpd.conf
+* Add to ``httpd.conf`` or ``conf.d/mruby.conf``
     ```apache
     LoadModule mruby_module modules/mod_mruby.so
     <Location /mruby-test>
