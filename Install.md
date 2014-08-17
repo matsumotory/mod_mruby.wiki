@@ -31,7 +31,6 @@ curl http://127.0.0.1/mruby-hello
     git clone git://github.com/matsumoto-r/mod_mruby.git
 
 - if you want __more features__, you can get [mrbgems](https://github.com/mruby/mruby/wiki/Related-Projects) and write to [build_config.rb](https://github.com/matsumoto-r/mod_mruby/blob/master/build_config.rb)
-- for example, use mruby-io and implement [file base access check like .htaccess](https://gist.github.com/matsumoto-r/7150832).
 
 ### 2. Auto Build
     cd mod_mruby
