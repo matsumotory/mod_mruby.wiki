@@ -57,12 +57,6 @@ curl http://127.0.0.1/mruby-hello
     APXS_PATH_ENV='--with-apxs=/usr/local/apache/bin/apxs' APACHECTL_PATH_ENV='--with-apachectl=/usr/local/apache/bin/apachectl' sh build.sh
 ### 3. Test Settings
 * Add to httpd.conf
-
-    ```apache
-    LoadModule mruby_module modules/mod_mruby.so
-    AddHandler mruby-script .rb
-    ```
-or hook from a handler phase
     ```apache
     LoadModule mruby_module modules/mod_mruby.so
     <Location /mruby-test>
@@ -79,19 +73,18 @@ or cache enabled
 
 * test.rb copy
 
-        cp -p test/test.rb $(APACHE_DOCMENT_ROOT)/.
+        cp -p test/test.rb /path/to/test.rb
 
 ### 4. Apache Restart
     service httpd restart
 
 ### 5. Access URL by Browser
 ```
-curl http://127.0.0.1/test.rb
-```
-or
-```
 curl http://127.0.0.1/mruby-test
 ```
+
+### Test for new built httpd
+[Please see test page](https://github.com/matsumoto-r/mod_mruby/wiki/Test)
 
 ### Manual Build      
 * mruby/mruby build
