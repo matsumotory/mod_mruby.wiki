@@ -49,7 +49,7 @@ APXS_PATH_ENV='--with-apxs=/usr/local/apache/bin/apxs' \
 APACHECTL_PATH_ENV='--with-apachectl=/usr/local/apache/bin/apachectl' \
 sh build.sh
 ```
-### 4. Test Settings
+### 4. Test Settings for installed mod_mruby
 * Add to ``httpd.conf`` or ``conf.d/mruby.conf``
     ```apache
     LoadModule mruby_module modules/mod_mruby.so
