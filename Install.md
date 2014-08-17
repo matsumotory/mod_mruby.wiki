@@ -35,13 +35,10 @@ curl http://127.0.0.1/mruby-hello
 ### 2. Test in your environment
     cd mod_mruby
     sh test.sh
-##### Or set apxs or apachectl path
-    APXS_PATH_ENV='--with-apxs=/usr/local/apache/bin/apxs' APACHECTL_PATH_ENV='--with-apachectl=/usr/local/apache/bin/apachectl' sh test.sh
 
 [Please see test page](https://github.com/matsumoto-r/mod_mruby/wiki/Test) if you want to know more details
 
 ### 3. Auto Build
-    cd mod_mruby
     sh build.sh
 ##### Or set apxs or apachectl path
     APXS_PATH_ENV='--with-apxs=/usr/local/apache/bin/apxs' APACHECTL_PATH_ENV='--with-apachectl=/usr/local/apache/bin/apachectl' sh build.sh
