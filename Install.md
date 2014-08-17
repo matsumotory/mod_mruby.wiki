@@ -32,12 +32,16 @@ curl http://127.0.0.1/mruby-hello
 
 - if you want __more features__, you can get [mrbgems](https://github.com/mruby/mruby/wiki/Related-Projects) and write to [build_config.rb](https://github.com/matsumoto-r/mod_mruby/blob/master/build_config.rb)
 
-### 2. Auto Build
+### 2. Test in your environment
+[Please see test page](https://github.com/matsumoto-r/mod_mruby/wiki/Test)
+
+### 3. Auto Build
     cd mod_mruby
     sh build.sh
 ##### Or set apxs or apachectl path
     APXS_PATH_ENV='--with-apxs=/usr/local/apache/bin/apxs' APACHECTL_PATH_ENV='--with-apachectl=/usr/local/apache/bin/apachectl' sh build.sh
-### 3. Test Settings
+
+### 4. Test Settings
 * Add to httpd.conf
     ```apache
     LoadModule mruby_module modules/mod_mruby.so
@@ -57,16 +61,13 @@ or cache enabled
 
         cp -p test/test.rb /path/to/test.rb
 
-### 4. Apache Restart
+### 5. Apache Restart
     service httpd restart
 
-### 5. Access URL by Browser
+### 6. Access URL by Browser
 ```
 curl http://127.0.0.1/mruby-test
 ```
-
-### Build new httpd and Test for contributing to mod_mruby
-[Please see test page](https://github.com/matsumoto-r/mod_mruby/wiki/Test)
 
 ### Manual Build      
 * mruby/mruby build
