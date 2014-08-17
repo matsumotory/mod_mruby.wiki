@@ -32,9 +32,12 @@ curl http://127.0.0.1/mruby-hello
 
 - if you want __more features__, you can get [mrbgems](https://github.com/mruby/mruby/wiki/Related-Projects) and write to [build_config.rb](https://github.com/matsumoto-r/mod_mruby/blob/master/build_config.rb)
 
-### 2. Test in your environment
-    cd mod_mruby
-    sh test.sh
+### 2. Test for your environment
+Downloading latest Apache httpd and test mod_mruby in your environment.
+```bash
+cd mod_mruby
+sh test.sh
+```
 
 [Please see test page](https://github.com/matsumoto-r/mod_mruby/wiki/Test) if you want to know more details
 
