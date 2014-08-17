@@ -1,8 +1,6 @@
 ## Quick Install using Docker
 ### Use docker images example
 ```bash
-docker pull matsumotory/mod-mruby
-docker pull matsumotory/ngx-mruby
 docker run -d --name name1 matsumotory/mod-mruby
 docker run -d --name name2 matsumotory/mod-mruby
 docker run -d --name name3 matsumotory/mod-mruby
