@@ -33,7 +33,7 @@ curl http://127.0.0.1/mruby-hello
 - if you want __more features__, you can get [mrbgems](https://github.com/mruby/mruby/wiki/Related-Projects) and write to [build_config.rb](https://github.com/matsumoto-r/mod_mruby/blob/master/build_config.rb)
 
 ### 2. Test in your environment
-   cd mod_mruby
+    cd mod_mruby
     sh test.sh
 ##### Or set apxs or apachectl path
     APXS_PATH_ENV='--with-apxs=/usr/local/apache/bin/apxs' APACHECTL_PATH_ENV='--with-apachectl=/usr/local/apache/bin/apachectl' sh test.sh
