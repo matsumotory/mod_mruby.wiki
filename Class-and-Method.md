@@ -635,6 +635,12 @@ See Apache::Finfo Class.
 r = Apache::Request.new
 Apache.echo r.finfo.inode
 ```
+#### Apache::Request#reverse_proxy
+This method wrap proxy handler method.
+```ruby
+r = Apache::Request.new()
+r.reverse_proxy "http://0.0.0.0:#{port}" + r.unparsed_uri
+```
 ## Apache::Notes Class
 #### Apache::Notes#[]
 Notes on *this* connection: send note from one module to another. must remain valid for all requests on this conn.
