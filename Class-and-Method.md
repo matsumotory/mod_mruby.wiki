@@ -480,6 +480,12 @@ r.proxyreq = Apache::PROXYREQ_REVERSE
 r.filename = "proxy:" + backends[rand(backends.length)] + r.uri
 ```
 [Constants for proxyreq] (https://github.com/matsumoto-r/mod_mruby/wiki/Class-and-Method#const-for-proxy-type)
+#### Apache::Request#reverse_proxy
+This method wrap proxy handler or proxyreq method for reverse proxy.
+```ruby
+r = Apache::Request.new()
+r.reverse_proxy "http://0.0.0.0:#{port}" + r.unparsed_uri
+```
 #### Apache::Request#header_only
 HEAD request, as opposed to GET.
 ```ruby
@@ -634,12 +640,6 @@ See Apache::Finfo Class.
 ```ruby
 r = Apache::Request.new
 Apache.echo r.finfo.inode
-```
-#### Apache::Request#reverse_proxy
-This method wrap proxy handler method.
-```ruby
-r = Apache::Request.new()
-r.reverse_proxy "http://0.0.0.0:#{port}" + r.unparsed_uri
 ```
 ## Apache::Notes Class
 #### Apache::Notes#[]
