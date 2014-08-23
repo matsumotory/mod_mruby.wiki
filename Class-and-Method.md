@@ -112,7 +112,7 @@ Apache.echo Apache.server_version # => Apache/2.4.6 (Unix)
 ```
 #### Apache.server_build
 ```ruby
-Apache.echo Apache.module_name # => Nov  7 2013 10:56:11
+Apache.echo Apache.server_build # => Nov  7 2013 10:56:11
 ```
 #### Apache.remove_global_variable
 ```ruby
