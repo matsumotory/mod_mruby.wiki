@@ -23,6 +23,7 @@ curl http://127.0.0.1/mruby-hello
 - [Install mod_mruby using Docker (in Japanese)](http://inokara.hateblo.jp/entry/2014/02/28/235428)
 - [Install mod_mruby using Test-Kitchen into Vagrant (in Japanese)](http://qiita.com/sawanoboly/items/70dc750858e426566a41)
 - [Install mod_mruby on AWS (in Japanese)](http://qiita.com/hkusu/items/09d0515c80206d264bee)
+- [Install mod_mruby on CentOS6 using Docker](https://github.com/ainoya/docker-apache-mod_mruby)
 
 ## Install
 ### 1. Download
