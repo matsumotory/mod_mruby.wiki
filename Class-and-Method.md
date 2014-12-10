@@ -33,6 +33,13 @@
 - [Cgroup Class for Linux Cgroups](https://github.com/matsumoto-r/mruby-cgroup)
 
 ## Kernel Class
+#### load_server_class
+```ruby
+Server = load_server_class
+
+Server.echo "hello world"
+```
+
 #### server_name
 get server software name.
 ```ruby
