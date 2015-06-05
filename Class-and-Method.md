@@ -648,6 +648,19 @@ See Apache::Finfo Class.
 r = Apache::Request.new
 Apache.echo r.finfo.inode
 ```
+#### Apache::Request#{main?,prev?,next?}
+``
+r = Apache::Request.new
+
+if r.main? # or r.sub_request?
+  Apache.echo "this is subrequest"
+elsif r.prev? # or r.internal_redirect?
+  Apache.echo "this is an internal redirect"
+elsif r.next? # or r.external_redirect?
+  Apache.echo "this is an external redirect"
+end
+```
+
 ## Apache::Notes Class
 #### Apache::Notes#[]
 Notes on *this* connection: send note from one module to another. must remain valid for all requests on this conn.
