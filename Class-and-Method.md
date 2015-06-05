@@ -648,8 +648,9 @@ See Apache::Finfo Class.
 r = Apache::Request.new
 Apache.echo r.finfo.inode
 ```
+
 #### Apache::Request#{main?,prev?,next?}
-``
+```ruby
 r = Apache::Request.new
 
 if r.main? # or r.sub_request?
