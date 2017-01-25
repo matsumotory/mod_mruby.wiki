@@ -466,8 +466,8 @@ Get the content length for this request. The "real" content length.
 Set the content length for this request.
 #### Apache::Request#response_time
 ```ruby
-# curl http://127.0.0.1/sleep_5sec.php
-Apache::Request.new.response_time #=> 5
+# curl http://127.0.0.1/sleep_1sec.php
+Apache::Request.new.response_time #=> 1.0014239549637
 ```
 #### Apache::Request#assbackwards
 #### Apache::Request#proxyreq
