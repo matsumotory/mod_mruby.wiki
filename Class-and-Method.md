@@ -465,7 +465,7 @@ Get the content length for this request. The "real" content length.
 #### Apache::Request#content_length=
 Set the content length for this request.
 #### Apache::Request#response_time
-```
+```ruby
 # curl http://127.0.0.1/sleep_5sec.php
 Apache::Request.new.response_time #=> 5
 ```
