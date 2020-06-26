@@ -787,7 +787,8 @@ finfo = Apache::Finfo.new
 
 Apache.echo "---- finfo ----"
 Apache.echo "Request filename: #{r.filename}"
-Apache.echo "permission: #{finfo.permission}"
+Apache.echo "apr permission: #{finfo.permission}"
+Apache.echo "mode: #{"%o" % finfo.mode}" if finfo.respond_to?(:mode)
 Apache.echo "filetype: #{finfo.filetype}"
 Apache.echo "group: #{finfo.group}"
 Apache.echo "user: #{finfo.user}"
@@ -822,7 +823,8 @@ Response
 $ curl http://127.0.0.1/index.html
 ---- finfo ----
 Request filename: /path/to/index.html
-permission: 1604
+apr permission: 1604
+mode: 644
 filetype: 1
 group: 500
 user: 500
@@ -839,7 +841,10 @@ mtime: Tue Jun 12 03:53:14 2007
 ```
 
 #### Apache::Finfo#permission
-The access permissions of the file.  Mimics Unix access rights.
+The access permissions of the file. This represents `apr_fileperms_t` in APR. Mimics Unix access rights.
+#### Apache::Finfo#mode
+The access mode of the file. You can show this in user-friendly form by calling `sprintf("%o", f.mode)` (as unix's `mode_t`)
+This is available only in UNIX / Linux system.
 #### Apache::Finfo#filetype
 The type of file. One of ``Apache::APR_REG``, ``Apache::APR_DIR``, ``Apache::APR_CHR``, ``Apache::APR_BLK``, ``Apache::APR_PIPE``, ``Apache::APR_LNK`` or ``Apache::APR_SOCK``.  If the type is undetermined, the value is ``Apache::APR_NOFILE``. If the type cannot be determined, the value is ``Apache::APR_UNKFILE``.
 See Finfo constants.
